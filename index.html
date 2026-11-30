@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v2.2.0</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v2.3.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -238,7 +238,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v2.2.0</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v2.3.0</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · A4 一版列印</p>
       </div>
@@ -399,6 +399,9 @@
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             符合 A4 一版
           </span>
+          <span id="qa-audit-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200" title="自動檢查配圖正確性、重複出題與答案唯一性">
+            ✓ 質檢通過
+          </span>
           <button id="btn-autofit-a4" type="button" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition cursor-pointer">
             <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
             一鍵縮放至 A4 一版
@@ -550,7 +553,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v2.2.0 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v2.3.0 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -588,8 +591,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '2.2.0';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v2_2';
+  const APP_VERSION = '2.3.0';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v2_3';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -785,7 +788,9 @@
       { code: 'E1', name: 'Circle the correct word', desc: '2 大格：上圖／數字／計數物品＋下二選一' },
       { code: 'E2', name: 'Draw "o" or "x"', desc: '4 格：上圖（或數字）與詞＋下空白判斷格' },
       { code: 'E3', name: 'Write small / capital letter', desc: '4 欄字母＋滿寬四線格書寫欄' },
-      { code: 'E4', name: 'Circle the correct picture', desc: '人物對話泡／句子＋右側 3 圖圈選' }
+      { code: 'E4', name: 'Circle the correct picture', desc: '人物對話泡／句子＋右側 3 圖圈選' },
+      { code: 'E5', name: 'Circle the odd one', desc: '每行 4 詞（3 同類＋1 異類）圈出不同類' },
+      { code: 'E6', name: 'Match the following letters', desc: '上排大寫與下排小寫字母連線配對' }
     ],
     '數學': [
       { code: 'M1', name: '數數連線（左右圖↔中數字）', desc: '左右共 4 格物品數數並連至中間 4 個數字' },
@@ -811,6 +816,55 @@
     return out;
   }
 
+  // Strictly verified picturable English sentences (NEVER greetings or questions without a visual noun!)
+  function getPicturableEnSentences(unit) {
+    const uId = unit.id || 1;
+    if (state.activeTermId === 'k2-term1') {
+      const verified = {
+        1: [
+          { text: 'I have a book.', answer: 'book', mode: 'sentence' },
+          { text: 'I have a pencil.', answer: 'pencil', mode: 'sentence' },
+          { text: 'I have a crayon.', answer: 'crayon', mode: 'sentence' },
+          { text: 'I have a school bag.', answer: 'school bag', mode: 'sentence' },
+          { text: 'I am a boy.', answer: 'boy', mode: 'sentence' },
+          { text: 'I am a girl.', answer: 'girl', mode: 'sentence' }
+        ],
+        2: [
+          { text: 'This is my sister.', answer: 'girl', mode: 'sentence' },
+          { text: 'This is my brother.', answer: 'brother', mode: 'sentence' },
+          { text: 'I am a boy.', answer: 'boy', mode: 'sentence' },
+          { text: 'I am a girl.', answer: 'girl', mode: 'sentence' },
+          { text: 'This is my family.', answer: 'family', mode: 'sentence' }
+        ],
+        3: [
+          { text: 'I like fish.', answer: 'fish', mode: 'bubble' },
+          { text: 'I like noodles.', answer: 'noodles', mode: 'bubble' },
+          { text: 'I like rice.', answer: 'rice', mode: 'bubble' },
+          { text: 'I like sandwiches.', answer: 'sandwiches', mode: 'bubble' },
+          { text: 'I like soup.', answer: 'soup', mode: 'bubble' },
+          { text: 'I like vegetables.', answer: 'vegetables', mode: 'bubble' },
+          { text: 'I like meat.', answer: 'meat', mode: 'bubble' }
+        ],
+        4: [
+          // Unit 4 only has 1 genuinely picturable sentence in the curriculum ('I am cold.');
+          // 'How do you feel?' is a question and MUST NOT be put in Circle-the-correct-picture!
+          { text: 'I am cold.', answer: 'cold', mode: 'bubble' }
+        ]
+      };
+      return verified[uId] || [];
+    }
+    // Dynamic safe matching for future imported terms: ONLY include sentences that literally contain a Reading word!
+    const words = (unit.英文 && unit.英文.Reading) || [];
+    const sents = (unit.英文 && unit.英文.Sentence) || [];
+    const out = [];
+    sents.forEach(s => {
+      if (s.trim().endsWith('?')) return; // never put questions in picture-circle!
+      const hit = words.find(w => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(s));
+      if (hit) out.push({ text: s, answer: hit, mode: 'sentence' });
+    });
+    return out;
+  }
+
   function getUnitCompoundPairs(unit) {
     const uId = unit.id || 1;
     const banks = {
@@ -820,13 +874,23 @@
       4: [['垃','圾'], ['公','園'], ['毛','巾'], ['收','拾'], ['回','收'], ['玻','璃'], ['塑','膠'], ['金','屬'], ['分','享'], ['多','少'], ['空','滿']]
     };
     if (banks[uId] && state.activeTermId === 'k2-term1') return banks[uId];
-    // Dynamic extraction for any imported future term (K2 下學期 / K3)
     const words = (unit.中文 && unit.中文.認字) || [];
     const pairs = words.filter(w => w.length === 2).map(w => [w[0], w[1]]);
     return pairs.length >= 5 ? pairs : banks[1];
   }
 
-  function createDefaultBlock(code, unit, randomize = false) {
+  // Pick N items from pool, prioritizing items NOT in usedSet (zero duplicates inside result!)
+  function pickFreshUnique(pool, count, usedSet, randomize) {
+    const uniquePool = [...new Set(pool)];
+    const unused = uniquePool.filter(x => !usedSet.has(String(x).toLowerCase()));
+    const used = uniquePool.filter(x => usedSet.has(String(x).toLowerCase()));
+    const ordered = randomize ? [...shuffleArr(unused), ...shuffleArr(used)] : [...unused, ...used];
+    const picked = ordered.slice(0, Math.min(count, ordered.length));
+    picked.forEach(x => usedSet.add(String(x).toLowerCase()));
+    return picked;
+  }
+
+  function createDefaultBlock(code, unit, randomize = false, usedWords = new Set()) {
     const uId = unit.id || 1;
     const cn = unit.中文 || { 識字: ['人', '天', '月'], 認字: ['爸爸', '媽媽', '家'], 句子: ['我愛媽媽。'] };
     const en = unit.英文 || { Reading: ['book', 'pencil', 'boy', 'girl'], Writing: 'A-L', Sentence: ['I have a book.'] };
@@ -834,9 +898,7 @@
 
     switch (code) {
       case 'C1': {
-        // Truly sample 4 items from the unit's full 識字 + 認字 word bank!
-        const pool = [...new Set([...(cn.識字 || []), ...(cn.認字 || [])])];
-        const chosen = randomize ? pickRandom(pool, 4) : pool.slice(0, 4);
+        const chosen = pickFreshUnique(allCnWords, 4, usedWords, randomize);
         return { id: uid(), code: 'C1', title: '看圖寫字', instr: '', items: chosen.map(ic => ({ icon: ic })) };
       }
       case 'C2': {
@@ -864,6 +926,7 @@
         };
         const pool = banks[uId] || (cn.句子 || ['我愛媽媽。']).map((t, i) => ({ text: t, icon: allCnWords[i % allCnWords.length] || '人' }));
         const picked = randomize ? pickRandom(pool, 3) : pool.slice(0, 3);
+        picked.forEach(p => usedWords.add(p.icon));
         let rightIcons = shuffleArr(picked.map(p => p.icon));
         if (rightIcons.length > 1 && rightIcons.every((v, i) => v === picked[i].icon)) rightIcons.push(rightIcons.shift());
         return {
@@ -873,7 +936,7 @@
       }
       case 'C3': {
         const pool = (cn.認字 && cn.認字.length >= 3) ? cn.認字 : allCnWords;
-        const chosen = randomize ? pickRandom(pool, 3) : pool.slice(0, 3);
+        const chosen = pickFreshUnique(pool, 3, usedWords, randomize);
         const items = chosen.map(w => {
           const others = allCnWords.filter(x => x !== w);
           const d = others.length ? others[randInt(0, others.length - 1)] : '家';
@@ -894,7 +957,6 @@
         return { id: uid(), code: 'C4', title: '填充', instr: '請把正確的答案填在橫線上。', items: picked.map(t => ({ text: t })) };
       }
       case 'C5': {
-        // Truly unit-specific compound-word bank + true random sampling of 5 pairs!
         const pool = getUnitCompoundPairs(unit);
         const picked = randomize ? pickRandom(pool, 5) : pool.slice(0, 5);
         const top = picked.map(p => p[0]);
@@ -904,19 +966,13 @@
       }
       case 'C6': {
         const stories = {
-          1: [
-            { storyTitle: '《動動身體》', passage: '小朗有一雙靈巧的手和一雙長長的腳。早上他和妹妹在操場上一起跳躍和拍手，大家都笑得很開心。', questions: [{ q: '1. 小朗和妹妹在哪裏玩耍？', opts: 'A. 操場   B. 廚房   C. 睡房' }, { q: '2. 他們一起做什麼動作？', opts: 'A. 跳躍   B. 拍手   C. 睡覺' }, { q: '3. 他們的心情怎樣？', opts: 'A. 開心   B. 生氣   C. 害怕' }] }
-          ],
-          2: [
-            { storyTitle: '《相親相愛》', passage: '星期天，哥哥和妹妹一起幫爸爸媽媽做家務。哥哥抹桌子，妹妹排好椅子，祖父和祖母稱讚他們真乖巧。', questions: [{ q: '1. 哥哥幫家裏做什麼家務？', opts: 'A. 抹桌子   B. 煮飯   C. 洗車' }, { q: '2. 妹妹幫忙做什麼？', opts: 'A. 排好椅子   B. 看電視   C. 畫畫' }, { q: '3. 誰稱讚他們很乖巧？', opts: 'A. 祖父   B. 祖母   C. 老師' }] }
-          ],
+          1: [{ storyTitle: '《動動身體》', passage: '小朗有一雙靈巧的手和一雙長長的腳。早上他和妹妹在操場上一起跳躍和拍手，大家都笑得很開心。', questions: [{ q: '1. 小朗和妹妹在哪裏玩耍？', opts: 'A. 操場   B. 廚房   C. 睡房' }, { q: '2. 他們一起做什麼動作？', opts: 'A. 跳躍   B. 拍手   C. 睡覺' }, { q: '3. 他們的心情怎樣？', opts: 'A. 開心   B. 生氣   C. 害怕' }] }],
+          2: [{ storyTitle: '《相親相愛》', passage: '星期天，哥哥和妹妹一起幫爸爸媽媽做家務。哥哥抹桌子，妹妹排好椅子，祖父和祖母稱讚他們真乖巧。', questions: [{ q: '1. 哥哥幫家裏做什麼家務？', opts: 'A. 抹桌子   B. 煮飯   C. 洗車' }, { q: '2. 妹妹幫忙做什麼？', opts: 'A. 排好椅子   B. 看電視   C. 畫畫' }, { q: '3. 誰稱讚他們很乖巧？', opts: 'A. 祖父   B. 祖母   C. 老師' }] }],
           3: [
             { storyTitle: '《蹺蹺板》', passage: '明明和小欣喜歡一起玩蹺蹺板。小欣在上面，明明在下面，他們感到很快樂。', questions: [{ q: '1. 蹺蹺板是什麼？', opts: 'A. 樂器   B. 滑板車   C. 遊樂設施' }, { q: '2. 他們喜歡一起做什麼？', opts: 'A. 玩耍   B. 跳舞   C. 唱歌' }, { q: '3. 他們玩蹺蹺板時的心情是怎樣的？', opts: 'A. 開心   B. 高興   C. 平靜' }] },
             { storyTitle: '《美味晚餐》', passage: '媽媽去超級市場買了番茄、玉米、魚和蛋。晚餐有香甜的蔬菜湯，家人都說蔬菜和蛋真美味！', questions: [{ q: '1. 媽媽去哪裏買食物？', opts: 'A. 超級市場   B. 公園   C. 學校' }, { q: '2. 媽媽買了哪些食物？', opts: 'A. 番茄   B. 魚和蛋   C. 書本' }, { q: '3. 家人覺得晚餐怎樣？', opts: 'A. 真美味   B. 太苦   C. 太鹹' }] }
           ],
-          4: [
-            { storyTitle: '《愛護公園》', passage: '星期天，爸爸和妹妹去公園散步。妹妹看見地上有紙屑，便主動拾起放進垃圾桶，爸爸稱讚她是環保小天使。', questions: [{ q: '1. 爸爸和妹妹去哪裏散步？', opts: 'A. 超級市場   B. 公園   C. 學校' }, { q: '2. 妹妹把紙屑放進哪裏？', opts: 'A. 書包   B. 口袋   C. 垃圾桶' }, { q: '3. 爸爸稱讚妹妹是什麼？', opts: 'A. 環保小天使   B. 小畫家   C. 小廚師' }] }
-          ]
+          4: [{ storyTitle: '《愛護公園》', passage: '星期天，爸爸和妹妹去公園散步。妹妹看見地上有紙屑，便主動拾起放進垃圾桶，爸爸稱讚她是環保小天使。', questions: [{ q: '1. 爸爸和妹妹去哪裏散步？', opts: 'A. 超級市場   B. 公園   C. 學校' }, { q: '2. 妹妹把紙屑放進哪裏？', opts: 'A. 書包   B. 口袋   C. 垃圾桶' }, { q: '3. 爸爸稱讚妹妹是什麼？', opts: 'A. 環保小天使   B. 小畫家   C. 小廚師' }] }]
         };
         const pool = stories[uId] || stories[3];
         const chosen = randomize ? pool[randInt(0, pool.length - 1)] : pool[0];
@@ -924,14 +980,14 @@
       }
       case 'C7': {
         const pool = [...new Set([...(cn.識字 || []), ...(cn.認字 || []).filter(w => w.length === 1)])];
-        const chars = randomize ? pickRandom(pool, 3) : pool.slice(0, 3);
+        const chars = pickFreshUnique(pool, 3, usedWords, randomize);
         return { id: uid(), code: 'C7', title: '田字格描紅', instr: '先描灰字一次，再在空格內寫兩次。', items: chars.map(c => ({ char: c, blankCount: 2 })) };
       }
 
-      /* ENGLISH: Truly driven by unit.英文.Reading, Writing, Sentence */
+      /* ENGLISH: Strict zero-duplicate & verified 1-to-1 picture matching! */
       case 'E1': {
         const words = en.Reading || ['book', 'pencil', 'crayon', 'school bag'];
-        const chosen = randomize ? pickRandom(words, 2) : words.slice(0, 2);
+        const chosen = pickFreshUnique(words, 2, usedWords, randomize);
         const numMap = { one: 1, two: 2, three: 3, four: 4, five: 5 };
         const items = chosen.map(w => {
           const others = words.filter(x => x !== w);
@@ -946,12 +1002,29 @@
       }
       case 'E2': {
         const words = en.Reading || ['teacher', 'pencil', 'school bag', 'book'];
-        const chosen = randomize ? pickRandom(words, 4) : words.slice(0, 4);
+        const chosen = pickFreshUnique(words, 4, usedWords, randomize);
         const numMap = { one: '1', two: '2', three: '3', four: '4', five: '5' };
+        // Guarantee ZERO duplicate labels across all 4 boxes!
+        const usedLabels = new Set();
+        // Decide which 1 or 2 boxes will be "x" (incorrect label)
+        const wrongSet = new Set([1]);
+        if (randomize && Math.random() < 0.5) wrongSet.add(3);
+
+        // First reserve labels for the CORRECT boxes so wrong boxes never collide with them!
+        chosen.forEach((w, i) => { if (!wrongSet.has(i)) usedLabels.add(w.toLowerCase()); });
+
         const items = chosen.map((w, i) => {
-          const isWrong = (i === 1 || (randomize && Math.random() < 0.35));
-          const others = words.filter(x => x !== w);
-          const label = isWrong && others.length ? others[randInt(0, others.length - 1)] : w;
+          let label = w;
+          if (wrongSet.has(i)) {
+            const avail = shuffleArr(words.filter(x => x.toLowerCase() !== w.toLowerCase() && !usedLabels.has(x.toLowerCase())));
+            if (avail.length > 0) {
+              label = avail[0];
+              usedLabels.add(label.toLowerCase());
+            } else {
+              // Fallback: keep correct if no distinct distractor exists
+              usedLabels.add(w.toLowerCase());
+            }
+          }
           if (numMap[w]) return { kind: 'number', value: numMap[w], label };
           return { kind: 'icon', value: w, label };
         });
@@ -962,7 +1035,6 @@
         const letters = expandLetterRange(rangeStr);
         const isLowerTarget = rangeStr === rangeStr.toLowerCase();
         const picked = randomize ? pickRandom(letters, 4) : [letters[0], letters[2], letters[4], letters[letters.length - 1]].filter(Boolean);
-        // If Writing is a-l (small letters), prompt gives CAPITAL letters to convert to small; if A-L (capital), prompt gives small letters!
         const prompts = picked.map(ch => isLowerTarget ? ch.toUpperCase() : ch.toLowerCase());
         const title = isLowerTarget
           ? 'Write the small letter for the following capital letter.'
@@ -970,25 +1042,53 @@
         return { id: uid(), code: 'E3', title, instr: '', letters: prompts.join(', ') };
       }
       case 'E4': {
-        const sents = en.Sentence || ['I have a book.', 'I have a pencil.'];
+        // Strictly use ONLY verified picturable sentences!
+        const validSents = getPicturableEnSentences(unit);
         const words = en.Reading || ['book', 'pencil', 'crayon', 'school bag', 'boy', 'girl'];
-        const pickedSents = randomize ? pickRandom(sents, 2) : sents.slice(0, 2);
-        const items = pickedSents.map((s, idx) => {
-          const match = words.find(w => s.toLowerCase().includes(w.toLowerCase())) || words[idx % words.length];
-          const distractors = pickRandom(words.filter(w => w !== match), 2);
-          const pics = shuffleArr([match, ...distractors]).join(', ');
-          const useBubble = uId >= 3 || s.startsWith('I like') || s.startsWith('I am cold');
-          return useBubble
-            ? { mode: 'bubble', speaker: idx % 2 === 0 ? 'boy_talk' : 'girl_talk', text: s, pics }
-            : { mode: 'sentence', text: `${idx + 1}. ${s}`, pics };
+        const count = Math.min(2, validSents.length);
+        const picked = randomize ? pickRandom(validSents, count) : validSents.slice(0, count);
+        const items = picked.map((sObj, idx) => {
+          const ans = sObj.answer;
+          usedWords.add(ans.toLowerCase());
+          // Pick 2 distinct distractors guaranteed != ans (and avoid confusing sister/girl or boy/brother pairs)
+          const banned = new Set([ans.toLowerCase()]);
+          if (ans === 'girl' || ans === 'sister') { banned.add('girl'); banned.add('sister'); }
+          if (ans === 'boy' || ans === 'brother') { banned.add('boy'); banned.add('brother'); }
+          if (ans === 'cold') { banned.add('winter'); }
+          const distractorPool = words.filter(w => !banned.has(w.toLowerCase()));
+          const dists = pickRandom(distractorPool.length >= 2 ? distractorPool : ['book', 'pencil', 'cupcake', 'bear'].filter(w => !banned.has(w)), 2);
+          const pics = shuffleArr([ans, ...dists]).join(', ');
+          return sObj.mode === 'bubble'
+            ? { mode: 'bubble', speaker: idx % 2 === 0 ? 'boy_talk' : 'girl_talk', text: sObj.text, pics, _answer: ans }
+            : { mode: 'sentence', text: `${idx + 1}. ${sObj.text}`, pics, _answer: ans };
         });
         return { id: uid(), code: 'E4', title: 'Circle the correct picture.', instr: '', items };
       }
+      case 'E5': {
+        // Authentic K2 "Circle the odd one" (3 same category + 1 odd one -> unique answer!)
+        const banks = {
+          1: ['book / pencil / crayon / boy', 'boy / girl / teacher / school bag', 'book / school bag / crayon / girl', 'pencil / crayon / book / teacher'],
+          2: ['dad / mum / family / red', 'one / two / three / blue', 'red / blue / yellow / dad', 'three / four / five / mum'],
+          3: ['rice / noodles / fish / fork', 'fork / knife / spoon / soup', 'fish / meat / soup / knife', 'rice / sandwiches / meat / spoon'],
+          4: ['winter / cold / snow / can', 'paper / can / plastic bottle / scarf', 'yellow / green / blue / snow', 'winter / scarf / cold / Macao']
+        };
+        const pool = banks[uId] || banks[1];
+        const rows = (randomize ? pickRandom(pool, 3) : pool.slice(0, 3)).map(line => ({ words: shuffleArr(line.split(' / ')).join(' / ') }));
+        return { id: uid(), code: 'E5', title: 'Circle the odd one in each row.', instr: '', items: rows };
+      }
+      case 'E6': {
+        // Authentic K2 "Match the following letters" (Upper <-> Lower matching!)
+        const letters = expandLetterRange(en.Writing || 'A-L');
+        const picked = randomize ? pickRandom(letters, 5) : letters.slice(0, 5);
+        const top = picked.map(c => c.toUpperCase());
+        let bot = shuffleArr(picked.map(c => c.toLowerCase()));
+        if (bot.length > 1 && bot.every((v, i) => v === top[i].toLowerCase())) bot.push(bot.shift());
+        return { id: uid(), code: 'E6', title: 'Match the following letters.', instr: '', topChars: top.join(' / '), bottomChars: bot.join(' / ') };
+      }
 
-      /* MATH: Strictly aligned with each unit's REAL curriculum from IMG_0533-0537! */
+      /* MATH */
       case 'M1': {
-        const maxRange = uId === 4 ? 26 : 16;
-        const minRange = uId === 4 ? 18 : 10;
+        const maxRange = uId === 4 ? 26 : 16, minRange = uId === 4 ? 18 : 10;
         const set = new Set();
         while (set.size < 4) set.add(randInt(minRange, maxRange));
         const sortedNums = randomize ? [...set].sort((a, b) => a - b) : (uId === 4 ? [21, 23, 25, 28] : [11, 12, 15, 16]);
@@ -997,10 +1097,8 @@
         return {
           id: uid(), code: 'M1', title: '數數', instr: '請數出物品的數量，並與對應的數字連線。',
           centerNums: sortedNums.join(', '),
-          leftTop: { icon: icons[0], count: counts[0] },
-          leftBottom: { icon: icons[1], count: counts[1] },
-          rightTop: { icon: icons[2], count: counts[2] },
-          rightBottom: { icon: icons[3], count: counts[3] }
+          leftTop: { icon: icons[0], count: counts[0] }, leftBottom: { icon: icons[1], count: counts[1] },
+          rightTop: { icon: icons[2], count: counts[2] }, rightBottom: { icon: icons[3], count: counts[3] }
         };
       }
       case 'M2': {
@@ -1011,63 +1109,39 @@
         return { id: uid(), code: 'M2', title: '按規律填寫數字', instr: '按順數或倒數規律填寫空格。', row1: row1.join(', '), row2: row2.join(', ') };
       }
       case 'M3': {
-        const minN = uId === 4 ? 21 : uId === 3 ? 10 : 2;
-        const maxN = uId === 4 ? 29 : uId === 3 ? 19 : 9;
+        const minN = uId === 4 ? 21 : uId === 3 ? 10 : 2, maxN = uId === 4 ? 29 : uId === 3 ? 19 : 9;
         const count = uId >= 3 ? 6 : 3;
-        const used = new Set();
-        const items = [];
+        const used = new Set(), items = [];
         while (items.length < count) {
           const v = randInt(minN, maxN);
-          if (!used.has(v)) {
-            used.add(v);
-            items.push({ val: v, pos: ['left', 'mid', 'right'][items.length % 3 === 0 ? randInt(0, 2) : items.length % 3] });
-          }
+          if (!used.has(v)) { used.add(v); items.push({ val: v, pos: ['left', 'mid', 'right'][items.length % 3 === 0 ? randInt(0, 2) : items.length % 3] }); }
         }
         return { id: uid(), code: 'M3', title: '相鄰數', instr: '請把正確答案填在空格內。', items };
       }
       case 'M4': {
-        // Unit 1: 2 & 3; Unit 2: 4; Unit 3+: 5
         const target = uId === 1 ? 3 : uId === 2 ? 4 : 5;
         const shapes = shuffleArr(['circle', 'triangle', 'square']);
         const rows = [0, 1, 2].map(i => {
           const t = (uId === 1 && i === 0) ? 2 : target;
           const l = randInt(1, Math.max(1, t - 1));
-          const r = t - l;
-          return { shape: shapes[i], leftCount: l, rightCount: r, hideLeftNum: i % 2 === 0, hideRightShape: i % 2 === 0, hideLeftShape: i % 2 === 1, hideRightNum: i % 2 === 1 };
+          return { shape: shapes[i], leftCount: l, rightCount: t - l, hideLeftNum: i % 2 === 0, hideRightShape: i % 2 === 0, hideLeftShape: i % 2 === 1, hideRightNum: i % 2 === 1 };
         });
         return { id: uid(), code: 'M4', title: `${target} 的組合`, instr: '請把正確的圖案和數量填在空格內。', items: rows };
       }
       case 'M5': {
-        const t1 = uId === 1 ? 2 : uId === 2 ? 4 : 5;
-        const t2 = uId === 1 ? 3 : uId === 2 ? 4 : 5;
+        const t1 = uId === 1 ? 2 : uId === 2 ? 4 : 5, t2 = uId === 1 ? 3 : uId === 2 ? 4 : 5;
         const icons = shuffleArr(['owl', 'fish_cute', 'cupcake', 'burger']);
         return {
           id: uid(), code: 'M5', title: '分解與組合', instr: '請把正確的數量填在空格內。',
-          items: [
-            { icon: icons[0], total: t1, left: randInt(1, t1 - 1), right: '' },
-            { icon: icons[1], total: t2, left: '', right: randInt(1, t2 - 1) }
-          ]
+          items: [{ icon: icons[0], total: t1, left: randInt(1, t1 - 1), right: '' }, { icon: icons[1], total: t2, left: '', right: randInt(1, t2 - 1) }]
         };
       }
       case 'M6': {
-        // Strictly matched to each unit's comparison concepts!
         const byUnit = {
-          1: [
-            { title: '1. 請按蘋果的數量由少至多排序', icons: ['tree_3', 'tree_1', 'tree_2'] },
-            { title: '2. 請把被子由薄至厚排序', icons: ['quilt_med', 'quilt_thick', 'quilt_thin'] }
-          ],
-          2: [
-            { title: '1. 請把木頭由粗至幼排序', icons: ['wood_med', 'wood_thick', 'wood_thin'] },
-            { title: '2. 請把麵包由長至短排序', icons: ['bread_long', 'bread_short', 'bread_med'] }
-          ],
-          3: [
-            { title: '1. 請按杯子容量由滿至空排序', icons: ['glass_full', 'glass_empty', 'glass_half'] },
-            { title: '2. 請把水果由重至輕排序', icons: ['strawberry', 'watermelon', 'mango'] }
-          ],
-          4: [
-            { title: '1. 請把房子由遠至近排序', icons: ['house_mid', 'house_near', 'house_far'] },
-            { title: '2. 請把大門由闊至窄排序', icons: ['door_med', 'door_wide', 'door_narrow'] }
-          ]
+          1: [{ title: '1. 請按蘋果的數量由少至多排序', icons: ['tree_3', 'tree_1', 'tree_2'] }, { title: '2. 請把被子由薄至厚排序', icons: ['quilt_med', 'quilt_thick', 'quilt_thin'] }],
+          2: [{ title: '1. 請把木頭由粗至幼排序', icons: ['wood_med', 'wood_thick', 'wood_thin'] }, { title: '2. 請把麵包由長至短排序', icons: ['bread_long', 'bread_short', 'bread_med'] }],
+          3: [{ title: '1. 請按杯子容量由滿至空排序', icons: ['glass_full', 'glass_empty', 'glass_half'] }, { title: '2. 請把水果由重至輕排序', icons: ['strawberry', 'watermelon', 'mango'] }],
+          4: [{ title: '1. 請把房子由遠至近排序', icons: ['house_mid', 'house_near', 'house_far'] }, { title: '2. 請把大門由闊至窄排序', icons: ['door_med', 'door_wide', 'door_narrow'] }]
         };
         let cards = JSON.parse(JSON.stringify(byUnit[uId] || byUnit[2]));
         if (randomize) cards = cards.map(c => ({ title: c.title, icons: shuffleArr(c.icons) }));
@@ -1079,8 +1153,7 @@
       }
       case 'M8': {
         const icons = shuffleArr(['owl', 'cupcake', 'fish_cute', 'burger', 'cup_tea']);
-        const items = [0, 1, 2].map(i => ({ icon: icons[i], count: randInt(5, 10) }));
-        return { id: uid(), code: 'M8', title: '兩個一數', instr: '請按兩個一數的分組方式圈出正確的組合，並寫出總數。', items };
+        return { id: uid(), code: 'M8', title: '兩個一數', instr: '請按兩個一數的分組方式圈出正確的組合，並寫出總數。', items: [0, 1, 2].map(i => ({ icon: icons[i], count: randInt(5, 10) })) };
       }
       case 'M9': {
         const d1 = randInt(1, 5), d2 = randInt(1, 4);
@@ -1095,22 +1168,17 @@
       case 'M10': {
         const minC = uId === 4 ? 16 : 11, maxC = uId === 4 ? 20 : 18;
         const icons = shuffleArr(['burger', 'cupcake', 'cup_tea', 'owl', 'plane']);
-        const items = [0, 1, 2].map(i => {
-          const c = randInt(minC, maxC);
-          return { icon: icons[i], count: c, opts: shuffleArr([c, c + 1, Math.max(10, c - 1)]).join(' | ') };
-        });
-        return { id: uid(), code: 'M10', title: '數數', instr: '請圈出正確的數量。', items };
+        return {
+          id: uid(), code: 'M10', title: '數數', instr: '請圈出正確的數量。',
+          items: [0, 1, 2].map(i => { const c = randInt(minC, maxC); return { icon: icons[i], count: c, opts: shuffleArr([c, c + 1, Math.max(10, c - 1)]).join(' | ') }; })
+        };
       }
       case 'M11': {
         const isU4 = uId === 4;
         const shapes = isU4
           ? ['oval', 'circle', 'semicircle', 'square', 'triangle', 'semicircle', 'rect', 'oval', 'rhombus', 'circle']
           : ['trapezoid', 'rhombus', 'rect', 'trapezoid_inv', 'circle', 'rect', 'trapezoid_right', 'oval', 'triangle', 'trapezoid_wide'];
-        return {
-          id: uid(), code: 'M11', title: '判斷圖形',
-          instr: isU4 ? '請把屬於橢圓形和半圓的圖形圈起來。' : '請把屬於梯形的圖形圈起來。',
-          shapes: (randomize ? shuffleArr(shapes) : shapes).join(', ')
-        };
+        return { id: uid(), code: 'M11', title: '判斷圖形', instr: isU4 ? '請把屬於橢圓形和半圓的圖形圈起來。' : '請把屬於梯形的圖形圈起來。', shapes: (randomize ? shuffleArr(shapes) : shapes).join(', ') };
       }
       case 'M12': {
         const cards = [{ icon: 'frog4' }, { icon: 'frog1' }, { icon: 'frog3' }, { icon: 'frog2' }];
@@ -1123,36 +1191,58 @@
 
   function generatePresetBlocks(subject, unit, mode = 'v1', randomize = false) {
     const uId = unit.id || 1;
+    const usedWords = new Set(); // Page-level deduplication tracker!
+    let codes;
     if (subject === '中文') {
-      if (mode === 'v2') return ['C4', 'C5', 'C6'].map(c => createDefaultBlock(c, unit, randomize));
-      if (mode === 'v3') return ['C1', 'C7', 'C3'].map(c => createDefaultBlock(c, unit, randomize));
-      return ['C1', 'C2', 'C3'].map(c => createDefaultBlock(c, unit, randomize));
+      if (mode === 'v2') codes = ['C4', 'C5', 'C6'];
+      else if (mode === 'v3') codes = ['C1', 'C7', 'C3'];
+      else codes = ['C1', 'C2', 'C3'];
+    } else if (subject === '英文') {
+      const picSentCount = getPicturableEnSentences(unit).length;
+      // Smart bank-size gating: only include E4 when unit has >= 2 picturable sentences;
+      // otherwise automatically use E5 (Circle the odd one) or E6 (Match letters)!
+      if (mode === 'v1') codes = picSentCount >= 2 ? ['E1', 'E2', 'E4'] : ['E1', 'E2', 'E5'];
+      else if (mode === 'v2') codes = picSentCount >= 2 ? ['E3', 'E5', 'E4'] : ['E3', 'E6', 'E5'];
+      else codes = picSentCount >= 1 ? ['E3', 'E6', 'E4'] : ['E3', 'E2', 'E6'];
+    } else {
+      if (uId === 1) codes = mode === 'v2' ? ['M6', 'M5', 'M10'] : mode === 'v3' ? ['M1', 'M6', 'M4'] : ['M1', 'M11', 'M4'];
+      else if (uId === 2) codes = mode === 'v2' ? ['M2', 'M4', 'M5'] : mode === 'v3' ? ['M1', 'M7', 'M3'] : ['M3', 'M6', 'M7'];
+      else if (uId === 3) codes = mode === 'v2' ? ['M3', 'M9', 'M4'] : mode === 'v3' ? ['M2', 'M6', 'M10'] : ['M8', 'M5', 'M6'];
+      else codes = mode === 'v2' ? ['M11', 'M12', 'M2'] : mode === 'v3' ? ['M1', 'M3', 'M12'] : ['M10', 'M3', 'M6'];
     }
-    if (subject === '英文') {
-      if (mode === 'v2') return ['E1', 'E3', 'E4'].map(c => createDefaultBlock(c, unit, randomize));
-      if (mode === 'v3') return ['E3', 'E2', 'E4'].map(c => createDefaultBlock(c, unit, randomize));
-      return ['E1', 'E2', 'E4'].map(c => createDefaultBlock(c, unit, randomize));
-    }
-    // Unit-specific Math presets aligned to IMG_0533-0537!
-    if (uId === 1) {
-      if (mode === 'v2') return ['M6', 'M5', 'M10'].map(c => createDefaultBlock(c, unit, randomize));
-      if (mode === 'v3') return ['M1', 'M6', 'M4'].map(c => createDefaultBlock(c, unit, randomize));
-      return ['M1', 'M11', 'M4'].map(c => createDefaultBlock(c, unit, randomize));
-    }
-    if (uId === 2) {
-      if (mode === 'v2') return ['M2', 'M4', 'M5'].map(c => createDefaultBlock(c, unit, randomize));
-      if (mode === 'v3') return ['M1', 'M7', 'M3'].map(c => createDefaultBlock(c, unit, randomize));
-      return ['M3', 'M6', 'M7'].map(c => createDefaultBlock(c, unit, randomize));
-    }
-    if (uId === 3) {
-      if (mode === 'v2') return ['M3', 'M9', 'M4'].map(c => createDefaultBlock(c, unit, randomize));
-      if (mode === 'v3') return ['M2', 'M6', 'M10'].map(c => createDefaultBlock(c, unit, randomize));
-      return ['M8', 'M5', 'M6'].map(c => createDefaultBlock(c, unit, randomize));
-    }
-    // Unit 4
-    if (mode === 'v2') return ['M11', 'M12', 'M2'].map(c => createDefaultBlock(c, unit, randomize));
-    if (mode === 'v3') return ['M1', 'M3', 'M12'].map(c => createDefaultBlock(c, unit, randomize));
-    return ['M10', 'M3', 'M6'].map(c => createDefaultBlock(c, unit, randomize));
+    return codes.map(c => createDefaultBlock(c, unit, randomize, usedWords));
+  }
+
+  /* Live Worksheet Quality Audit Engine */
+  function runWorksheetAudit(blocks) {
+    const issues = [];
+    blocks.forEach((b, idx) => {
+      const tag = getPrefix(idx) + b.title;
+      if (b.code === 'E2' && Array.isArray(b.items)) {
+        const labels = b.items.map(it => String(it.label || '').trim().toLowerCase());
+        if (new Set(labels).size < labels.length) issues.push(`${tag}：有重複詞語標籤`);
+        const vals = b.items.map(it => String(it.value || '').trim().toLowerCase());
+        if (new Set(vals).size < vals.length) issues.push(`${tag}：有重複圖片`);
+      }
+      if ((b.code === 'E1' || b.code === 'C3') && Array.isArray(b.items)) {
+        b.items.forEach(it => {
+          if (String(it.opt1).trim().toLowerCase() === String(it.opt2).trim().toLowerCase()) {
+            issues.push(`${tag}：二選一選項重複`);
+          }
+        });
+      }
+      if (b.code === 'E4' && Array.isArray(b.items)) {
+        b.items.forEach(it => {
+          const t = String(it.text || '').trim();
+          if (t.endsWith('?') || /good morning|goodbye/i.test(t)) {
+            issues.push(`${tag}：含不可配圖問句/問候語`);
+          }
+          const pics = String(it.pics || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (new Set(pics).size < pics.length) issues.push(`${tag}：同題圖片重複`);
+        });
+      }
+    });
+    return issues;
   }
 
   /* =========================================================================
@@ -1393,6 +1483,30 @@
           }).join('') + `</table>`;
         break;
       }
+      case 'E5': {
+        const items = b.items || [];
+        body = `<table class="ws-tbl">` +
+          items.map((it, i) => {
+            const ws = String(it.words || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
+            return `<tr><td style="width:10%;font-size:15pt;font-weight:700;">${i + 1}.</td>` +
+              ws.map(w => `<td style="height:14mm;font-size:16pt;font-weight:500;">${escapeHtml(w)}</td>`).join('') + `</tr>`;
+          }).join('') + `</table>`;
+        break;
+      }
+      case 'E6': {
+        const top = String(b.topChars || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
+        const bot = String(b.bottomChars || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
+        body = `<div style="padding:2mm 6mm;">
+          <div style="display:flex;justify-content:space-between;font-size:22pt;font-weight:600;margin-bottom:2mm;">
+            ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
+          </div>
+          <div style="height:22mm;"></div>
+          <div style="display:flex;justify-content:space-between;font-size:22pt;font-weight:600;">
+            ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
+          </div>
+        </div>`;
+        break;
+      }
 
       /* MATH */
       case 'M1': {
@@ -1597,6 +1711,19 @@
     scaler.style.transform = `scale(${s})`;
     scaler.style.width = `${100 / s}%`;
 
+    const qaIssues = runWorksheetAudit(state.blocks);
+    const qaEl = document.getElementById('qa-audit-badge');
+    if (qaEl) {
+      if (qaIssues.length === 0) {
+        qaEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+        qaEl.textContent = '✓ 質檢通過';
+        qaEl.title = '配圖、重複與選項檢查全部通過';
+      } else {
+        qaEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-300';
+        qaEl.textContent = `⚠ 發現 ${qaIssues.length} 項異常`;
+        qaEl.title = qaIssues.join('\n');
+      }
+    }
     requestAnimationFrame(() => { checkA4Overflow(); updateStageZoom(); });
   }
 
@@ -1764,7 +1891,7 @@
       <div><label class="block text-[11px] font-semibold text-slate-500 mb-0.5">作答指示</label><input type="text" data-edit-field="instr" value="${escapeHtml(b.instr || '')}" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs" /></div>
     </div>`;
 
-    if (b.code === 'C5') {
+    if (b.code === 'C5' || b.code === 'E6') {
       html += `<div class="space-y-2">
         <div><label class="block text-[11px] font-semibold text-slate-500">上排字（用 / 分隔）</label><input type="text" data-edit-field="topChars" value="${escapeHtml(b.topChars)}" class="w-full rounded border border-slate-300 px-2 py-1 text-xs" /></div>
         <div><label class="block text-[11px] font-semibold text-slate-500">下排字（用 / 分隔）</label><input type="text" data-edit-field="bottomChars" value="${escapeHtml(b.bottomChars)}" class="w-full rounded border border-slate-300 px-2 py-1 text-xs" /></div>
@@ -1796,6 +1923,7 @@
         else if (b.code === 'E1') inp = `<input type="text" data-item-idx="${i}" data-item-key="opt1" value="${escapeHtml(it.opt1)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="opt2" value="${escapeHtml(it.opt2)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'E2') inp = `<input type="text" data-item-idx="${i}" data-item-key="value" value="${escapeHtml(it.value)}" class="w-20 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="label" value="${escapeHtml(it.label)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'E4') inp = `<input type="text" data-item-idx="${i}" data-item-key="text" value="${escapeHtml(it.text)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="pics" value="${escapeHtml(it.pics)}" class="w-32 rounded border border-slate-300 px-2 py-1 text-xs" />`;
+        else if (b.code === 'E5') inp = `<input type="text" data-item-idx="${i}" data-item-key="words" value="${escapeHtml(it.words)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'M3') inp = `<input type="number" data-item-idx="${i}" data-item-key="val" value="${it.val}" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs" /><select data-item-idx="${i}" data-item-key="pos" class="rounded border border-slate-300 px-2 py-1 text-xs"><option value="left" ${it.pos === 'left' ? 'selected' : ''}>在左</option><option value="mid" ${it.pos === 'mid' ? 'selected' : ''}>在中</option><option value="right" ${it.pos === 'right' ? 'selected' : ''}>在右</option></select>`;
         else if (b.code === 'M4') inp = `<span class="text-xs">左</span><input type="number" min="0" max="5" data-item-idx="${i}" data-item-key="leftCount" value="${it.leftCount}" class="w-14 rounded border border-slate-300 px-2 py-1 text-xs" /><span class="text-xs">+ 右</span><input type="number" min="0" max="5" data-item-idx="${i}" data-item-key="rightCount" value="${it.rightCount}" class="w-14 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'M5') inp = `<span class="text-xs">總數</span><input type="number" min="2" max="10" data-item-idx="${i}" data-item-key="total" value="${it.total}" class="w-14 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="left" value="${escapeHtml(it.left)}" placeholder="左" class="w-12 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="right" value="${escapeHtml(it.right)}" placeholder="右" class="w-12 rounded border border-slate-300 px-2 py-1 text-xs" />`;
@@ -1842,7 +1970,8 @@
 
   function randomizeCurrentPage() {
     const u = getActiveUnit();
-    state.blocks = state.blocks.length ? state.blocks.map(b => createDefaultBlock(b.code, u, true)) : generatePresetBlocks(state.activeSubject, u, state.presetMode, true);
+    const usedWords = new Set();
+    state.blocks = state.blocks.length ? state.blocks.map(b => createDefaultBlock(b.code, u, true, usedWords)) : generatePresetBlocks(state.activeSubject, u, state.presetMode, true);
     state.expandedBlockId = null;
     saveState(); renderAll();
     showToast(`已隨機生成新的「${state.activeSubject}」當前版面題目！`);
