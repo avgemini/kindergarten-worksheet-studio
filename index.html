@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.0.1</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.1.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -255,9 +255,9 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.0.1</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.1.0</span>
         </div>
-        <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 單頁工作紙＋多頁自定義測驗卷</p>
+        <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
     </div>
 
@@ -302,12 +302,11 @@
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
           <button id="btn-mode-worksheet" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-xs cursor-pointer">
             <i data-lucide="file-text" class="w-4 h-4"></i>
-            單頁工作紙
+            工作紙
           </button>
           <button id="btn-mode-exam" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
             <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-            自定義測驗卷
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">NEW</span>
+            測驗卷
           </button>
         </div>
       </div>
@@ -370,26 +369,22 @@
           <div id="unit-goals-content" class="mt-2 space-y-1.5 text-[11px] leading-relaxed"></div>
         </details>
 
-        <!-- Sheet Layout Presets (版面一 / 版面二 / 版面三) -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <button id="btn-preset-v1" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold border transition cursor-pointer">工作紙 (一)</button>
-          <button id="btn-preset-v2" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold border transition cursor-pointer">工作紙 (二)</button>
-          <button id="btn-preset-v3" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold border transition cursor-pointer">工作紙 (三)</button>
-          <button id="btn-reset-auto" type="button" class="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-200/70 transition cursor-pointer">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            重設
-          </button>
-        </div>
-
-        <!-- Randomize Controls -->
-        <div class="grid grid-cols-2 gap-2 pt-1">
+        <!-- Randomize & Reset Controls (Default 2-Page A4 Worksheet) -->
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
           <button id="btn-randomize-current" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer">
             <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
-            隨機當前版面
+            隨機本科題目
           </button>
           <button id="btn-randomize-all" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-xs transition cursor-pointer">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            隨機全部版面
+            隨機本單元三科
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+          <span>預設 2 頁 A4 自動分頁（可自由加減題型）</span>
+          <button id="btn-reset-auto" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-200/70 transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            重設預設
           </button>
         </div>
         </div>
@@ -622,7 +617,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.0.1 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.1.0 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -660,8 +655,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.0.1';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_0_1';
+  const APP_VERSION = '3.1.0';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_1';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1261,26 +1256,29 @@
     }
   }
 
-  function generatePresetBlocks(subject, unit, mode = 'v1', randomize = false) {
+  function generatePresetBlocks(subject, unit, mode = 'default', randomize = false) {
     const uId = unit.id || 1;
-    const usedWords = new Set(); // Page-level deduplication tracker!
+    const usedWords = new Set(); // Cross-block deduplication tracker!
     let codes;
     if (subject === '中文') {
-      if (mode === 'v2') codes = ['C4', 'C5', 'C6'];
-      else if (mode === 'v3') codes = ['C1', 'C7', 'C3'];
-      else codes = ['C1', 'C2', 'C3'];
+      // Default 2-page Chinese worksheet (6 blocks -> 3 per A4 page); randomize picks fresh 6 from C1-C7!
+      const allCn = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'];
+      codes = randomize ? pickRandom(allCn, 6) : ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
     } else if (subject === '英文') {
+      // Default 2-page English worksheet (6 blocks -> 3 per A4 page)
       const picSentCount = getPicturableEnSentences(unit).length;
-      // Smart bank-size gating: only include E4 when unit has >= 2 picturable sentences;
-      // otherwise automatically use E5 (Circle the odd one) or E6 (Match letters)!
-      if (mode === 'v1') codes = picSentCount >= 2 ? ['E1', 'E2', 'E4'] : ['E1', 'E2', 'E5'];
-      else if (mode === 'v2') codes = picSentCount >= 2 ? ['E3', 'E5', 'E4'] : ['E3', 'E6', 'E5'];
-      else codes = picSentCount >= 1 ? ['E3', 'E6', 'E4'] : ['E3', 'E2', 'E6'];
+      const baseEn = picSentCount >= 1 ? ['E1', 'E2', 'E3', 'E4', 'E5', 'E6'] : ['E1', 'E2', 'E3', 'E5', 'E6', 'E1'];
+      codes = randomize ? shuffleArr(baseEn) : baseEn;
     } else {
-      if (uId === 1) codes = mode === 'v2' ? ['M6', 'M5', 'M10'] : mode === 'v3' ? ['M1', 'M6', 'M4'] : ['M1', 'M11', 'M4'];
-      else if (uId === 2) codes = mode === 'v2' ? ['M2', 'M4', 'M5'] : mode === 'v3' ? ['M1', 'M7', 'M3'] : ['M3', 'M6', 'M7'];
-      else if (uId === 3) codes = mode === 'v2' ? ['M3', 'M9', 'M4'] : mode === 'v3' ? ['M2', 'M6', 'M10'] : ['M8', 'M5', 'M6'];
-      else codes = mode === 'v2' ? ['M11', 'M12', 'M2'] : mode === 'v3' ? ['M1', 'M3', 'M12'] : ['M10', 'M3', 'M6'];
+      // Default 2-page Math worksheet (6 unit-aligned blocks -> 3 per A4 page)
+      const mathByUnit = {
+        1: ['M1', 'M11', 'M4', 'M6', 'M5', 'M10'],
+        2: ['M3', 'M6', 'M7', 'M2', 'M4', 'M5'],
+        3: ['M8', 'M5', 'M6', 'M3', 'M9', 'M4'],
+        4: ['M10', 'M3', 'M6', 'M11', 'M12', 'M2']
+      };
+      const baseMa = mathByUnit[uId] || ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'];
+      codes = randomize ? shuffleArr(baseMa) : baseMa;
     }
     return codes.map(c => createDefaultBlock(c, unit, randomize, usedWords));
   }
@@ -1318,7 +1316,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.0.1: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.1.0: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -1597,11 +1595,12 @@
   }
 
   function paginateExamBlocks(blocks) {
-    if (state.appMode !== 'exam') return [blocks];
+    if (!blocks || blocks.length === 0) return [[]];
     const pages = [];
     let cur = [], curWeight = 0;
-    const MAX_W_FIRST = 92; // page 1 has full header + student fields
-    const MAX_W_NEXT = 104;
+    // Balanced weights so 6 standard worksheet blocks cleanly fill 2 A4 pages (3+3) without overflowing
+    const MAX_W_FIRST = 112;
+    const MAX_W_NEXT = 118;
     blocks.forEach(b => {
       const w = getBlockWeight(b);
       const limit = pages.length === 0 ? MAX_W_FIRST : MAX_W_NEXT;
@@ -1638,7 +1637,7 @@
     examContentScale: 100,
     pendingAutoFit: true,
     activeSubject: '中文',
-    presetMode: 'v1',
+    presetMode: 'default',
     wsTitle: '',
     wsTag: '',
     showStudentFields: true,
@@ -1661,12 +1660,11 @@
 
   function syncDefaultHeader() {
     const unit = getActiveUnit();
-    const numMap = { v1: '（一）', v2: '（二）', v3: '（三）' };
     if (state.activeSubject === '英文') {
       state.wsTitle = 'K2 English worksheet';
       state.wsTag = `Unit ${unit.id}`;
     } else {
-      state.wsTitle = `幼低${state.activeSubject}工作紙${numMap[state.presetMode] || ''}`;
+      state.wsTitle = `幼低${state.activeSubject}工作紙`;
       state.wsTag = unit.name;
     }
   }
@@ -2111,7 +2109,7 @@
         </div>`;
       }
 
-      inner += `<div style="margin-top:3.5mm;flex:1;">`;
+      inner += `<div style="margin-top:3mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;">`;
       if (pageBlocks.length === 0) {
         inner += `<div style="margin-top:40mm;text-align:center;color:#888;font-size:13pt;">尚無題目，請點擊左側按鈕生成或新增題目。</div>`;
       } else {
@@ -2165,27 +2163,23 @@
       if (over) anyOverflow = true;
     });
 
-    if (anyOverflow && state.pendingAutoFit && state.appMode === 'worksheet') {
+    if (anyOverflow && state.pendingAutoFit) {
       state.pendingAutoFit = false;
-      const sheet = sheets[0];
-      const scaler = sheet && sheet.querySelector('.a4-content-scaler');
-      if (sheet && scaler) {
+      let stillOver = false;
+      sheets.forEach(sheet => {
+        const scaler = sheet.querySelector('.a4-content-scaler');
+        if (!scaler) return;
         const st = getComputedStyle(sheet);
         const maxH = sheet.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
         const rawH = scaler.scrollHeight;
-        if (rawH > maxH) {
-          const fitScale = Math.max(76, Math.floor((maxH / rawH) * 98));
-          state.contentScale = fitScale;
-          state.wsContentScale = fitScale;
-          document.getElementById('range-content-scale').value = fitScale;
-          document.getElementById('label-content-scale').textContent = `${fitScale}%`;
+        if (rawH > maxH + 2) {
+          const fitScale = Math.max(78, Math.floor((maxH / rawH) * 98));
           scaler.style.transform = `scale(${fitScale / 100})`;
           scaler.style.width = `${10000 / fitScale}%`;
           sheet.classList.remove('overflowing');
-          anyOverflow = false;
-          saveState();
         }
-      }
+      });
+      anyOverflow = stillOver;
     } else {
       state.pendingAutoFit = false;
     }
@@ -2199,7 +2193,7 @@
       dot.className = 'w-2 h-2 rounded-full bg-amber-500';
     } else {
       badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${total > 1 ? `A4 測驗卷（共 ${total} 頁）` : '符合 A4 一版'}`;
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${total > 1 ? `符合 A4（共 ${total} 頁）` : '符合 A4（共 1 頁）'}`;
       btnAuto.classList.add('hidden'); btnAuto.classList.remove('inline-flex');
       dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
     }
@@ -2332,12 +2326,7 @@
       goalsEl.innerHTML = lines.join('') || '<div>無進度目標資料</div>';
     }
 
-    ['v1', 'v2', 'v3'].forEach(k => {
-      const btn = document.getElementById(`btn-preset-${k}`);
-      btn.className = state.presetMode === k
-        ? 'px-2.5 py-1.5 rounded-md text-xs font-semibold border border-indigo-600 bg-indigo-50 text-indigo-700 transition cursor-pointer'
-        : 'px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition cursor-pointer';
-    });
+
 
     // Mode switcher UI state
     const isExam = state.appMode === 'exam';
@@ -2455,26 +2444,23 @@
 
   function randomizeCurrentPage() {
     const u = getActiveUnit();
-    const usedWords = new Set();
-    state.blocks = state.blocks.length ? state.blocks.map(b => createDefaultBlock(b.code, u, true, usedWords)) : generatePresetBlocks(state.activeSubject, u, state.presetMode, true);
+    state.blocks = generatePresetBlocks(state.activeSubject, u, 'default', true);
+    state.pendingAutoFit = true;
     state.expandedBlockId = null;
     saveState(); renderAll();
-    showToast(`已隨機生成新的「${state.activeSubject}」當前版面題目！`);
+    showToast(`已隨機重新組合「${state.activeSubject}」2 頁工作紙題型與題目！`);
   }
 
   function randomizeAllPages() {
     const term = getActiveTerm(); const u = getActiveUnit();
-    let cnt = 0;
     (term.subjects || ['中文', '英文', '數學']).forEach(sub => {
-      ['v1', 'v2', 'v3'].forEach(m => {
-        state.pageCache[pageKey(state.activeTermId, state.activeUnitId, sub, m)] = generatePresetBlocks(sub, u, m, true);
-        cnt++;
-      });
+      state.pageCache[pageKey(state.activeTermId, state.activeUnitId, sub, 'default')] = generatePresetBlocks(sub, u, 'default', true);
     });
     loadPageBlocksOrGenerate(false, false);
+    state.pendingAutoFit = true;
     state.expandedBlockId = null;
     saveState(); renderAll();
-    showToast(`已一鍵隨機重新生成 ${u.name} 全部 ${cnt} 個中、英、數版面！`);
+    showToast(`已一鍵隨機重新生成 ${u.name} 中、英、數全部工作紙！`);
   }
 
   function renderInstalledTermsList() {
@@ -2503,7 +2489,7 @@
       const norm = { id, schema: p.schema || 'baby-learning-worksheet-data/v1', meta: p.meta || { termLabel: '自訂匯入' }, subjects: p.subjects || ['中文', '英文', '數學'], units: p.units };
       const idx = state.terms.findIndex(t => t.id === id);
       if (idx >= 0) state.terms[idx] = norm; else state.terms.push(norm);
-      state.activeTermId = id; state.activeUnitId = norm.units[0].id; state.activeSubject = norm.subjects[0]; state.presetMode = 'v1';
+      state.activeTermId = id; state.activeUnitId = norm.units[0].id; state.activeSubject = norm.subjects[0]; state.presetMode = 'default';
       syncDefaultHeader(); loadPageBlocksOrGenerate(true, false); saveState(); renderInstalledTermsList(); renderAll();
       st.className = 'text-xs text-emerald-700 font-medium'; st.textContent = `匯入成功！已切換至「${norm.meta.termLabel}」。`;
     } catch (e) { st.className = 'text-xs text-rose-600 font-medium'; st.textContent = `匯入失敗：${e.message}`; }
@@ -2636,7 +2622,7 @@
     });
 
     document.getElementById('select-term').addEventListener('change', e => {
-      state.activeTermId = e.target.value; state.activeUnitId = getActiveTerm().units[0].id; state.presetMode = 'v1';
+      state.activeTermId = e.target.value; state.activeUnitId = getActiveTerm().units[0].id; state.presetMode = 'default';
       state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
     });
     document.getElementById('select-unit').addEventListener('change', e => {
@@ -2649,12 +2635,7 @@
       if (state.appMode === 'exam') { rebuildActiveExam(false); return; }
       state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
     });
-    ['v1', 'v2', 'v3'].forEach(m => {
-      document.getElementById(`btn-preset-${m}`).addEventListener('click', () => {
-        state.presetMode = m; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false);
-        state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; state.expandedBlockId = null; saveState(); renderAll();
-      });
-    });
+
     document.getElementById('btn-reset-auto').addEventListener('click', () => {
       syncDefaultHeader(); loadPageBlocksOrGenerate(true, false); state.contentScale = 100; state.density = 'normal';
       state.expandedBlockId = null; saveState(); renderAll(); showToast('已重設為原版預設題目');
