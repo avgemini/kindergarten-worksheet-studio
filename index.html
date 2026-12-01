@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.5</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.6</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
@@ -259,7 +259,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.5</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.6</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -633,7 +633,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.5 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.6 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -671,8 +671,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.2.5';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_5';
+  const APP_VERSION = '3.2.6';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_6';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1029,7 +1029,7 @@
         return { id: uid(), code: 'C3', title: '看圖圈字', instr: '', items };
       }
       case 'C4': {
-        // STRICT 識字-ONLY (current unit + learned units 識字; NEVER 認字!)
+        // STRICTLY scoped to ONLY the selected unit's own 識字 characters!
         const banks = {
           1: [
             { text: '小鳥飛到樹＿＿＿＿。', icon: '上', answer: '上' },
@@ -1042,22 +1042,22 @@
             { text: '彎彎的＿＿＿＿亮像一根香蕉。', icon: '月', answer: '月' },
             { text: '小鳥在＿＿＿＿空中展翅高飛。', icon: '天', answer: '天' },
             { text: '公園裏有很多＿＿＿＿在散步。', icon: '人', answer: '人' },
-            { text: '我的＿＿＿＿裏有牙齒和舌頭。', icon: '口', answer: '口' },
-            { text: '媽媽買了一個蛋糕，為我慶祝生＿＿＿＿。', icon: '日', answer: '日' }
+            { text: '晚上的＿＿＿＿亮圓又大。', icon: '月', answer: '月' },
+            { text: '我愛家裏的每一個＿＿＿＿。', icon: '人', answer: '人' }
           ],
           3: [
             { text: '媽媽用＿＿＿＿切西瓜。', icon: '刀', answer: '刀' },
             { text: '哥哥最愛吃＿＿＿＿。', icon: '豆', answer: '豆' },
             { text: '爸爸去超級市場買＿＿＿＿。', icon: '米', answer: '米' },
-            { text: '我的＿＿＿＿裏有牙齒和舌頭。', icon: '口', answer: '口' },
-            { text: '媽媽買了一個蛋糕，為我慶祝生＿＿＿＿。', icon: '日', answer: '日' }
+            { text: '廚師用＿＿＿＿切蔬菜。', icon: '刀', answer: '刀' },
+            { text: '碗裏有香噴噴的白＿＿＿＿。', icon: '米', answer: '米' }
           ],
           4: [
             { text: '我有一雙＿＿＿＿。', icon: '手', answer: '手' },
             { text: '婆婆用＿＿＿＿澆花。', icon: '水', answer: '水' },
             { text: '我們要愛護公園裏的樹＿＿＿＿。', icon: '木', answer: '木' },
             { text: '吃飯前我們要先洗＿＿＿＿。', icon: '手', answer: '手' },
-            { text: '媽媽用＿＿＿＿切水果。', icon: '刀', answer: '刀' }
+            { text: '小魚在＿＿＿＿裏游來游去。', icon: '水', answer: '水' }
           ]
         };
         const shizi = cn.識字 || ['上', '口', '日'];
@@ -1345,11 +1345,15 @@
         });
       }
       if ((b.code === 'C1' || b.code === 'C4' || b.code === 'C7') && Array.isArray(b.items)) {
-        const allAllowedShizi = new Set((getActiveTerm().units || []).flatMap(u => u.中文?.識字 || []));
+        const termUnits = getActiveTerm().units || [];
+        const scopedUnits = state.appMode === 'exam'
+          ? termUnits.filter(u => state.examUnitIds.includes(u.id))
+          : [getActiveUnit()];
+        const allowedShizi = new Set(scopedUnits.flatMap(u => u.中文?.識字 || []));
         b.items.forEach(it => {
           const target = b.code === 'C7' ? it.char : (it.answer || it.icon);
-          if (target && allAllowedShizi.size > 0 && !allAllowedShizi.has(target)) {
-            issues.push(`${tag}：「${target}」屬認字而非識字`);
+          if (target && allowedShizi.size > 0 && !allowedShizi.has(target)) {
+            issues.push(`${tag}：「${target}」不屬已選單元的識字範圍`);
           }
         });
       }
@@ -1368,7 +1372,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.5: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.6: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
