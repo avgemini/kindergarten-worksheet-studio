@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.1.0</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.1.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -255,7 +255,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.1.0</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.1.1</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -617,7 +617,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.1.0 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.1.1 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -655,8 +655,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.1.0';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_1';
+  const APP_VERSION = '3.1.1';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_1_1';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1013,14 +1013,42 @@
       }
       case 'C4': {
         const banks = {
-          1: ['我有一雙＿＿＿＿。', '我是＿＿＿＿孩子。', '我的＿＿＿＿會看書。', '我的＿＿＿＿會聽聲音。', '太陽公公是＿＿＿＿。'],
-          2: ['我愛我的＿＿＿＿。', '我會抹＿＿＿＿。', '彎彎的＿＿＿＿亮掛在天上。', '＿＿＿＿帶我去公園。', '家裏有一張＿＿＿＿。'],
-          3: ['媽媽用＿＿＿＿切西瓜。', '＿＿＿＿真美味。', '爸爸去超級市場買＿＿＿＿。', '我最愛吃＿＿＿＿。', '晚餐有好喝的＿＿＿＿。'],
-          4: ['我把垃圾放進＿＿＿＿。', '我會用＿＿＿＿抹汗。', '我們要愛護公園裏的樹＿＿＿＿。', '婆婆用＿＿＿＿澆花。', '我們一起把舊＿＿＿＿回收。']
+          1: [
+            { text: '我有一雙＿＿＿＿。', icon: '手' },
+            { text: '我有一雙＿＿＿＿。', icon: '腳' },
+            { text: '我是＿＿＿＿孩子。', icon: 'boy' },
+            { text: '我的＿＿＿＿會看書。', icon: '眼睛' },
+            { text: '我的＿＿＿＿會聽聲音。', icon: '耳朵' },
+            { text: '天上有一個大＿＿＿＿。', icon: '日' }
+          ],
+          2: [
+            { text: '我愛我的＿＿＿＿。', icon: '媽媽' },
+            { text: '我會抹＿＿＿＿。', icon: '桌子' },
+            { text: '彎彎的＿＿＿＿亮掛在天上。', icon: '月' },
+            { text: '＿＿＿＿帶我去公園。', icon: '爸爸' },
+            { text: '家裏有一張＿＿＿＿。', icon: '椅子' },
+            { text: '我愛我的＿＿＿＿。', icon: '祖母' }
+          ],
+          3: [
+            { text: '媽媽用＿＿＿＿切西瓜。', icon: '刀' },
+            { text: '＿＿＿＿真美味。', icon: '蛋' },
+            { text: '爸爸去超級市場買＿＿＿＿。', icon: '米' },
+            { text: '哥哥最愛吃＿＿＿＿。', icon: '豆' },
+            { text: '晚餐有好喝的＿＿＿＿。', icon: 'soup' },
+            { text: '我最愛吃＿＿＿＿。', icon: 'fish' }
+          ],
+          4: [
+            { text: '我把垃圾放進＿＿＿＿。', icon: '垃圾桶' },
+            { text: '我會用＿＿＿＿抹汗。', icon: '毛巾' },
+            { text: '我們要愛護公園裏的樹＿＿＿＿。', icon: '木' },
+            { text: '婆婆用＿＿＿＿澆花。', icon: '水' },
+            { text: '我們一起把舊＿＿＿＿回收。', icon: '紙' },
+            { text: '我有一雙＿＿＿＿。', icon: '手' }
+          ]
         };
-        const pool = banks[uId] || (cn.句子 || ['我愛＿＿＿＿。']);
+        const pool = banks[uId] || (cn.句子 || ['我愛＿＿＿＿。']).map((t, i) => ({ text: t, icon: allCnWords[i % allCnWords.length] || '手' }));
         const picked = randomize ? pickRandom(pool, 3) : pool.slice(0, 3);
-        return { id: uid(), code: 'C4', title: '填充', instr: '請把正確的答案填在橫線上。', items: picked.map(t => ({ text: t })) };
+        return { id: uid(), code: 'C4', title: '看圖填充', instr: '看看右面的圖片，在橫線上填寫正確的答案。', items: JSON.parse(JSON.stringify(picked)) };
       }
       case 'C5': {
         const pool = getUnitCompoundPairs(unit);
@@ -1316,7 +1344,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.1.0: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.1.1: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -1394,7 +1422,7 @@
         // C4: fill in blanks from selected units
         const c4Pool = [];
         selectedUnits.forEach(u => { c4Pool.push(...(createDefaultBlock('C4', u, true).items || [])); });
-        blocks.push({ id: uid(), code: 'C4', title: '填充', instr: '請把正確的答案填在橫線上。', items: pickRandom(c4Pool, 3) });
+        blocks.push({ id: uid(), code: 'C4', title: '看圖填充', instr: '看看右面的圖片，在橫線上填寫正確的答案。', items: pickRandom(c4Pool, 3) });
 
         // C5: 5 compound pairs across selected units
         const p5 = pickRandom(allCompounds, Math.min(5, allCompounds.length));
@@ -1786,8 +1814,11 @@
       }
       case 'C4': {
         const items = b.items || [];
-        body = `<div style="display:flex;flex-direction:column;gap:4.5mm;font-size:15pt;padding:1mm 2mm;">` +
-          items.map((it, i) => `<div>${i + 1}. ${escapeHtml(it.text).replace(/＿+/g, '<span class="ws-line" style="min-width:22mm;"></span>')}</div>`).join('') + `</div>`;
+        body = `<div style="display:flex;flex-direction:column;gap:3mm;font-size:15pt;padding:1mm 2mm;">` +
+          items.map((it, i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:4mm;min-height:14mm;">
+            <div>${i + 1}. ${escapeHtml(it.text).replace(/＿+/g, '<span class="ws-line" style="min-width:22mm;"></span>')}</div>
+            <div style="flex-shrink:0;padding-right:2mm;">${it.icon ? renderIcon(it.icon, 52) : ''}</div>
+          </div>`).join('') + `</div>`;
         break;
       }
       case 'C5': {
@@ -2392,7 +2423,7 @@
         if (b.code === 'C1' || b.code === 'M7' || b.code === 'M12') inp = `<input type="text" data-item-idx="${i}" data-item-key="icon" value="${escapeHtml(it.icon)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'C2') inp = `<input type="text" data-item-idx="${i}" data-item-key="text" value="${escapeHtml(it.text)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="icon" value="${escapeHtml(it.icon)}" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'C3') inp = `<input type="text" data-item-idx="${i}" data-item-key="icon" value="${escapeHtml(it.icon)}" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="opt1" value="${escapeHtml(it.opt1)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="opt2" value="${escapeHtml(it.opt2)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
-        else if (b.code === 'C4') inp = `<input type="text" data-item-idx="${i}" data-item-key="text" value="${escapeHtml(it.text)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
+        else if (b.code === 'C4') inp = `<input type="text" data-item-idx="${i}" data-item-key="text" value="${escapeHtml(it.text)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="icon" value="${escapeHtml(it.icon || '')}" placeholder="配圖" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'C7') inp = `<input type="text" data-item-idx="${i}" data-item-key="char" value="${escapeHtml(it.char)}" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="number" min="1" max="6" data-item-idx="${i}" data-item-key="blankCount" value="${it.blankCount || 2}" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'E1') inp = `<input type="text" data-item-idx="${i}" data-item-key="opt1" value="${escapeHtml(it.opt1)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="opt2" value="${escapeHtml(it.opt2)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
         else if (b.code === 'E2') inp = `<input type="text" data-item-idx="${i}" data-item-key="value" value="${escapeHtml(it.value)}" class="w-20 rounded border border-slate-300 px-2 py-1 text-xs" /><input type="text" data-item-idx="${i}" data-item-key="label" value="${escapeHtml(it.label)}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs" />`;
