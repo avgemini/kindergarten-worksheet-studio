@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.0.0</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.0.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -43,7 +43,7 @@
       min-height: 297mm;
       background: #ffffff;
       color: #000000;
-      padding: 11mm 13mm 10mm 13mm;
+      padding: 9.5mm 13mm 9mm 13mm;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15), 0 1px 4px rgba(15, 23, 42, 0.08);
       position: relative;
       overflow: hidden;
@@ -197,7 +197,7 @@
     }
 
     .density-compact { --sec-gap: 3.2mm; --item-gap: 1.8mm; }
-    .density-normal { --sec-gap: 5.5mm; --item-gap: 2.8mm; }
+    .density-normal { --sec-gap: 4.2mm; --item-gap: 2.2mm; }
     .density-spacious { --sec-gap: 7.5mm; --item-gap: 3.8mm; }
 
     @page { size: A4 portrait; margin: 0; }
@@ -255,7 +255,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.0.0</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.0.1</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 單頁工作紙＋多頁自定義測驗卷</p>
       </div>
@@ -622,7 +622,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.0.0 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.0.1 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -660,8 +660,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.0.0';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_0';
+  const APP_VERSION = '3.0.1';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_0_1';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1318,7 +1318,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.0.0: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.0.1: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -1629,6 +1629,14 @@
     examUnitIds: [1, 2],
     examScope: 'balanced', // 'balanced' (適量測驗) | 'full' (全量測驗)
     examCoverageNote: '',
+    examBlocks: [],
+    examTitle: '',
+    examTag: '',
+    wsDensity: 'normal',
+    wsContentScale: 100,
+    examDensity: 'normal',
+    examContentScale: 100,
+    pendingAutoFit: true,
     activeSubject: '中文',
     presetMode: 'v1',
     wsTitle: '',
@@ -1701,13 +1709,28 @@
   }
 
   function saveState() {
-    state.pageCache[pageKey()] = JSON.parse(JSON.stringify(state.blocks));
+    if (state.appMode === 'worksheet') {
+      state.pageCache[pageKey()] = JSON.parse(JSON.stringify(state.blocks));
+      state.wsDensity = state.density;
+      state.wsContentScale = state.contentScale;
+    } else {
+      state.examBlocks = JSON.parse(JSON.stringify(state.blocks));
+      state.examTitle = state.wsTitle;
+      state.examTag = state.wsTag;
+      state.examDensity = state.density;
+      state.examContentScale = state.contentScale;
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        version: APP_VERSION, terms: state.terms, activeTermId: state.activeTermId,
-        activeUnitId: state.activeUnitId, activeSubject: state.activeSubject, presetMode: state.presetMode,
+        version: APP_VERSION, terms: state.terms, appMode: state.appMode,
+        activeTermId: state.activeTermId, activeUnitId: state.activeUnitId,
+        activeSubject: state.activeSubject, presetMode: state.presetMode,
+        examUnitIds: state.examUnitIds, examScope: state.examScope, examCoverageNote: state.examCoverageNote,
+        examBlocks: state.examBlocks, examTitle: state.examTitle, examTag: state.examTag,
         wsTitle: state.wsTitle, wsTag: state.wsTag, showStudentFields: state.showStudentFields,
         showThemeTitle: state.showThemeTitle, density: state.density, contentScale: state.contentScale,
+        wsDensity: state.wsDensity, wsContentScale: state.wsContentScale,
+        examDensity: state.examDensity, examContentScale: state.examContentScale,
         blocks: state.blocks, pageCache: state.pageCache
       }));
     } catch (e) {}
@@ -2142,6 +2165,31 @@
       if (over) anyOverflow = true;
     });
 
+    if (anyOverflow && state.pendingAutoFit && state.appMode === 'worksheet') {
+      state.pendingAutoFit = false;
+      const sheet = sheets[0];
+      const scaler = sheet && sheet.querySelector('.a4-content-scaler');
+      if (sheet && scaler) {
+        const st = getComputedStyle(sheet);
+        const maxH = sheet.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
+        const rawH = scaler.scrollHeight;
+        if (rawH > maxH) {
+          const fitScale = Math.max(76, Math.floor((maxH / rawH) * 98));
+          state.contentScale = fitScale;
+          state.wsContentScale = fitScale;
+          document.getElementById('range-content-scale').value = fitScale;
+          document.getElementById('label-content-scale').textContent = `${fitScale}%`;
+          scaler.style.transform = `scale(${fitScale / 100})`;
+          scaler.style.width = `${10000 / fitScale}%`;
+          sheet.classList.remove('overflowing');
+          anyOverflow = false;
+          saveState();
+        }
+      }
+    } else {
+      state.pendingAutoFit = false;
+    }
+
     state.isOverflowing = anyOverflow;
     const total = sheets.length || 1;
     if (anyOverflow) {
@@ -2489,21 +2537,46 @@
   }
 
   function bindEvents() {
-    // Mode switching: Single Worksheet vs Custom Exam
+    // Mode switching: Single Worksheet vs Custom Exam (100% isolated state!)
     document.getElementById('btn-mode-worksheet').addEventListener('click', () => {
       if (state.appMode === 'worksheet') return;
+      // Save current exam state before leaving
+      state.examBlocks = JSON.parse(JSON.stringify(state.blocks));
+      state.examTitle = state.wsTitle;
+      state.examTag = state.wsTag;
+      state.examDensity = state.density;
+      state.examContentScale = state.contentScale;
+
       state.appMode = 'worksheet';
+      state.density = state.wsDensity || 'normal';
+      state.contentScale = state.wsContentScale || 100;
       syncDefaultHeader();
       loadPageBlocksOrGenerate(false, false);
+      state.pendingAutoFit = true;
       state.expandedBlockId = null;
       saveState(); renderAll();
     });
     document.getElementById('btn-mode-exam').addEventListener('click', () => {
       if (state.appMode === 'exam') return;
+      // Save current single-worksheet state cleanly before leaving
+      state.pageCache[pageKey()] = JSON.parse(JSON.stringify(state.blocks));
+      state.wsDensity = state.density;
+      state.wsContentScale = state.contentScale;
+
       state.appMode = 'exam';
+      state.density = state.examDensity || 'normal';
+      state.contentScale = state.examContentScale || 100;
       const term = getActiveTerm();
       if (!state.examUnitIds.length) state.examUnitIds = term.units.map(u => u.id);
-      rebuildActiveExam(false);
+      if (Array.isArray(state.examBlocks) && state.examBlocks.length > 0) {
+        state.blocks = JSON.parse(JSON.stringify(state.examBlocks));
+        state.wsTitle = state.examTitle || state.wsTitle;
+        state.wsTag = state.examTag || state.wsTag;
+        state.expandedBlockId = null;
+        saveState(); renderAll();
+      } else {
+        rebuildActiveExam(false);
+      }
     });
     document.getElementById('exam-unit-checkboxes').addEventListener('change', e => {
       const cb = e.target.closest('[data-exam-unit]');
@@ -2564,22 +2637,22 @@
 
     document.getElementById('select-term').addEventListener('change', e => {
       state.activeTermId = e.target.value; state.activeUnitId = getActiveTerm().units[0].id; state.presetMode = 'v1';
-      syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
+      state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
     });
     document.getElementById('select-unit').addEventListener('change', e => {
       state.activeUnitId = Number(e.target.value) || e.target.value;
-      syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
+      state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
     });
     document.getElementById('subject-tabs').addEventListener('click', e => {
       const btn = e.target.closest('[data-subject]'); if (!btn) return;
       state.activeSubject = btn.dataset.subject;
       if (state.appMode === 'exam') { rebuildActiveExam(false); return; }
-      syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
+      state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
     });
     ['v1', 'v2', 'v3'].forEach(m => {
       document.getElementById(`btn-preset-${m}`).addEventListener('click', () => {
         state.presetMode = m; syncDefaultHeader(); loadPageBlocksOrGenerate(false, false);
-        state.contentScale = 100; state.density = 'normal'; state.expandedBlockId = null; saveState(); renderAll();
+        state.contentScale = 100; state.density = 'normal'; state.pendingAutoFit = true; state.expandedBlockId = null; saveState(); renderAll();
       });
     });
     document.getElementById('btn-reset-auto').addEventListener('click', () => {
