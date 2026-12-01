@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.3</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.4</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
@@ -259,7 +259,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.3</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.4</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -633,7 +633,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.3 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.4 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -671,8 +671,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.2.3';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_3';
+  const APP_VERSION = '3.2.4';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_4';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1361,7 +1361,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.3: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.4: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -1814,7 +1814,7 @@
       case 'C2': {
         const items = b.items || [];
         body = `<div style="display:flex;flex-direction:column;gap:3mm;padding:1mm 2mm;">` +
-          items.map((it, i) => `<div style="display:grid;grid-template-columns:42% 28% 30%;align-items:center;min-height:17mm;">
+          items.map((it, i) => `<div style="display:grid;grid-template-columns:36% 40% 24%;align-items:center;min-height:17mm;">
             <div style="display:flex;align-items:center;justify-content:space-between;font-size:calc(17.5pt * var(--font-mult));padding-right:3mm;">
               <span>${i + 1}. ${escapeHtml(it.text)}</span><span class="dot"></span>
             </div>
@@ -1849,7 +1849,7 @@
           <div style="display:flex;justify-content:space-between;font-size:calc(23pt * var(--font-mult));font-weight:600;margin-bottom:2mm;">
             ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
           </div>
-          <div style="height:15mm;"></div>
+          <div style="height:30mm;"></div>
           <div style="display:flex;justify-content:space-between;font-size:calc(23pt * var(--font-mult));font-weight:600;">
             ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
           </div>
@@ -1949,7 +1949,7 @@
           <div style="display:flex;justify-content:space-between;font-size:calc(26pt * var(--font-mult));font-weight:600;margin-bottom:2mm;">
             ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
           </div>
-          <div style="height:15mm;"></div>
+          <div style="height:30mm;"></div>
           <div style="display:flex;justify-content:space-between;font-size:calc(26pt * var(--font-mult));font-weight:600;">
             ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
           </div>
