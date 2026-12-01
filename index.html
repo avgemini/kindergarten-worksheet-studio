@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v2.4.0</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.0.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -201,22 +201,38 @@
     .density-spacious { --sec-gap: 7.5mm; --item-gap: 3.8mm; }
 
     @page { size: A4 portrait; margin: 0; }
+    .a4-pages-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10mm;
+      align-items: center;
+    }
+    .ws-page-num {
+      position: absolute;
+      top: 9mm;
+      right: 13mm;
+      font-size: 9.5pt;
+      color: #444;
+    }
     @media print {
       html, body {
-        width: 210mm; height: 297mm; margin: 0 !important; padding: 0 !important;
-        background: #fff !important; overflow: hidden !important;
+        width: 210mm; margin: 0 !important; padding: 0 !important;
+        background: #fff !important; overflow: visible !important;
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
       .no-print { display: none !important; }
-      #app-shell, #preview-panel, .a4-stage-wrapper, .a4-scale-box {
+      #app-shell, #preview-panel, #preview-scroll-area, .a4-stage-wrapper, .a4-scale-box, .a4-pages-stack {
         display: block !important; position: static !important;
-        width: 210mm !important; height: 297mm !important;
+        width: 210mm !important; height: auto !important;
         margin: 0 !important; padding: 0 !important; transform: none !important;
-        overflow: hidden !important; background: #fff !important;
+        overflow: visible !important; background: #fff !important; gap: 0 !important;
       }
       .a4-sheet {
         width: 210mm !important; height: 297mm !important; min-height: 297mm !important;
         margin: 0 !important; box-shadow: none !important; outline: none !important;
+        page-break-after: always !important; break-after: page !important;
+      }
+      .a4-sheet:last-child {
         page-break-after: avoid !important; break-after: avoid !important;
       }
     }
@@ -239,9 +255,9 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v2.4.0</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.0.0</span>
         </div>
-        <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · A4 一版列印</p>
+        <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 單頁工作紙＋多頁自定義測驗卷</p>
       </div>
     </div>
 
@@ -281,19 +297,72 @@
     <!-- Left Editor Panel -->
     <aside id="editor-panel" class="no-print w-full lg:w-[440px] xl:w-[475px] shrink-0 bg-white lg:border-r border-slate-200 flex flex-col lg:h-full lg:overflow-y-auto">
 
+      <!-- App Mode Switcher: Single Worksheet vs Custom Multi-Unit Exam -->
+      <div class="px-4 pt-3 pb-2 bg-white border-b border-slate-200">
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button id="btn-mode-worksheet" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-xs cursor-pointer">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            單頁工作紙
+          </button>
+          <button id="btn-mode-exam" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            自定義測驗卷
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">NEW</span>
+          </button>
+        </div>
+      </div>
+
       <div class="p-4 border-b border-slate-200 bg-slate-50/70 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label for="select-term" class="block text-xs font-semibold text-slate-600 mb-1">年級／學期數據包</label>
             <select id="select-term" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
           </div>
-          <div>
+          <div id="single-unit-wrapper">
             <label for="select-unit" class="block text-xs font-semibold text-slate-600 mb-1">學習單元</label>
             <select id="select-unit" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
           </div>
         </div>
 
         <div id="subject-tabs" class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-lg"></div>
+
+        <!-- Custom Exam Builder Controls (Shown only in Exam Mode) -->
+        <div id="exam-config-panel" class="hidden space-y-3 pt-1">
+          <div class="bg-white border border-indigo-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">1. 剔選測驗範圍（可複選多個單元）</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-exam-select-all" type="button" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer">全選</button>
+                <button id="btn-exam-select-clear" type="button" class="text-[11px] font-semibold text-slate-500 hover:underline cursor-pointer">重選</button>
+              </div>
+            </div>
+            <div id="exam-unit-checkboxes" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <div class="bg-white border border-indigo-200 rounded-xl p-3 space-y-2">
+            <span class="block text-xs font-bold text-slate-700">2. 選擇測驗卷份量</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-exam-scope-balanced" type="button" class="p-2.5 rounded-lg border text-left transition cursor-pointer">
+                <div class="text-xs font-bold">適量測驗</div>
+                <div class="text-[11px] opacity-80 mt-0.5">覆蓋所有題型各 1 題</div>
+              </button>
+              <button id="btn-exam-scope-full" type="button" class="p-2.5 rounded-lg border text-left transition cursor-pointer">
+                <div class="text-xs font-bold">全量測驗</div>
+                <div class="text-[11px] opacity-80 mt-0.5">學習範圍 100% 全覆蓋（不限頁數）</div>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-generate-exam" type="button" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            生成／重新隨機組卷
+          </button>
+
+          <div id="exam-coverage-bar" class="text-xs text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-2 font-medium"></div>
+        </div>
+
+        <!-- Single-Worksheet Controls Wrapper -->
+        <div id="single-ws-controls" class="space-y-3">
 
         <div id="unit-meta-bar" class="text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-1"></div>
         <details id="unit-goals-box" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-600">
@@ -322,6 +391,7 @@
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             隨機全部版面
           </button>
+        </div>
         </div>
       </div>
 
@@ -424,9 +494,7 @@
       <div id="preview-scroll-area" class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 flex flex-col items-center">
         <div class="a4-stage-wrapper" id="a4-stage-wrapper">
           <div class="a4-scale-box" id="a4-scale-box">
-            <div class="a4-sheet density-normal" id="a4-sheet">
-              <div class="a4-content-scaler" id="a4-content-scaler"></div>
-            </div>
+            <div class="a4-pages-stack" id="a4-pages-container"></div>
           </div>
         </div>
         <p id="preview-hint" class="no-print text-xs text-slate-500 mt-4 mb-6 text-center">
@@ -554,7 +622,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v2.4.0 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.0.0 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -592,8 +660,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '2.4.0';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v2_4';
+  const APP_VERSION = '3.0.0';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_0';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1250,12 +1318,317 @@
   }
 
   /* =========================================================================
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.0.0: 適量測驗 & 全量測驗)
+     ========================================================================= */
+  function mergeUnitsForExam(units) {
+    const merged = {
+      id: units.length === 1 ? units[0].id : 99,
+      name: units.map(u => u.name).join('、'),
+      主題書: units.map(u => u.主題書 || u.name).join('／'),
+      中文: { 識字: [], 認字: [], 句子: [], 學習目標: [] },
+      英文: { Reading: [], Writing: '', Sentence: [], 學習目標: [] },
+      數學: { 內容: [], 目標: [] },
+      _sourceUnits: units
+    };
+    const seen = { sz: new Set(), rz: new Set(), sj: new Set(), er: new Set(), es: new Set(), mc: new Set() };
+    units.forEach(u => {
+      (u.中文?.識字 || []).forEach(w => { if (!seen.sz.has(w)) { seen.sz.add(w); merged.中文.識字.push(w); } });
+      (u.中文?.認字 || []).forEach(w => { if (!seen.rz.has(w)) { seen.rz.add(w); merged.中文.認字.push(w); } });
+      (u.中文?.句子 || []).forEach(s => { if (!seen.sj.has(s)) { seen.sj.add(s); merged.中文.句子.push(s); } });
+      (u.英文?.Reading || []).forEach(w => { if (!seen.er.has(w.toLowerCase())) { seen.er.add(w.toLowerCase()); merged.英文.Reading.push(w); } });
+      (u.英文?.Sentence || []).forEach(s => { if (!seen.es.has(s)) { seen.es.add(s); merged.英文.Sentence.push(s); } });
+      (u.數學?.內容 || []).forEach(c => { if (!seen.mc.has(c)) { seen.mc.add(c); merged.數學.內容.push(c); } });
+    });
+    merged.英文.Writing = units.map(u => u.英文?.Writing || 'A-L')[0];
+    return merged;
+  }
+
+  function chunkArray(arr, size) {
+    const out = [];
+    for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+    return out;
+  }
+
+  function generateCustomExam(subject, selectedUnits, scope = 'balanced') {
+    if (!selectedUnits || selectedUnits.length === 0) return { blocks: [], note: '請至少剔選 1 個單元' };
+    const merged = mergeUnitsForExam(selectedUnits);
+    const blocks = [];
+    const usedWords = new Set();
+
+    if (subject === '中文') {
+      const allShizi = merged.中文.識字;
+      const allRenzi = merged.中文.認字;
+      const allCompounds = [];
+      const seenPair = new Set();
+      selectedUnits.forEach(u => {
+        getUnitCompoundPairs(u).forEach(p => {
+          const key = p[0] + p[1];
+          if (!seenPair.has(key)) { seenPair.add(key); allCompounds.push(p); }
+        });
+      });
+
+      if (scope === 'balanced') {
+        // 適量測驗：覆蓋中文全部 7 種題型各 1 題，從合併題庫抽題
+        const c1Words = pickRandom(allShizi, Math.min(4, allShizi.length));
+        blocks.push({ id: uid(), code: 'C1', title: '看圖寫字', instr: '（識字）', items: c1Words.map(w => ({ icon: w })) });
+        const c7Words = pickRandom(allShizi, Math.min(3, allShizi.length));
+        blocks.push({ id: uid(), code: 'C7', title: '寫寫看', instr: '先描灰字一次，再在空格內寫五次。', items: c7Words.map(c => ({ char: c, blankCount: 5 })) });
+
+        // C2: pick 1 sentence from different selected units
+        const c2Pool = [];
+        selectedUnits.forEach(u => { c2Pool.push(...(createDefaultBlock('C2', u, true).items || [])); });
+        const c2Picked = pickRandom(c2Pool, 3);
+        let c2Icons = shuffleArr(c2Picked.map(p => p.icon));
+        if (c2Icons.length > 1 && c2Icons.every((v, i) => v === c2Picked[i].icon)) c2Icons.push(c2Icons.shift());
+        blocks.push({ id: uid(), code: 'C2', title: '連線', instr: '把句子和相配的圖片連起來。', items: c2Picked.map((p, i) => ({ text: p.text, icon: c2Icons[i] })) });
+
+        // C3: pick 3 認字
+        const c3Words = pickFreshUnique(allRenzi, 3, usedWords, true);
+        blocks.push({
+          id: uid(), code: 'C3', title: '看圖圈字', instr: '',
+          items: c3Words.map(w => {
+            const d = shuffleArr(allRenzi.filter(x => x !== w))[0] || '家';
+            const flip = Math.random() < 0.5;
+            return { icon: w, opt1: flip ? d : w, opt2: flip ? w : d };
+          })
+        });
+
+        // C4: fill in blanks from selected units
+        const c4Pool = [];
+        selectedUnits.forEach(u => { c4Pool.push(...(createDefaultBlock('C4', u, true).items || [])); });
+        blocks.push({ id: uid(), code: 'C4', title: '填充', instr: '請把正確的答案填在橫線上。', items: pickRandom(c4Pool, 3) });
+
+        // C5: 5 compound pairs across selected units
+        const p5 = pickRandom(allCompounds, Math.min(5, allCompounds.length));
+        let bot5 = shuffleArr(p5.map(p => p[1]));
+        if (bot5.length > 1 && bot5.every((v, i) => v === p5[i][1])) bot5.push(bot5.shift());
+        blocks.push({ id: uid(), code: 'C5', title: '配詞連線', instr: '把上排和下排的字連成詞語。', topChars: p5.map(p => p[0]).join(' / '), bottomChars: bot5.join(' / ') });
+
+        // C6: 1 reading comprehension from selected units
+        const randUnit = selectedUnits[randInt(0, selectedUnits.length - 1)];
+        blocks.push(createDefaultBlock('C6', randUnit, true));
+      } else {
+        // 全量測驗：100% 覆蓋所有已選單元的每一個識字、認字、句子與閱讀理解（不限頁數）
+        // 1. ALL 識字 in C1 (4 per block)
+        chunkArray(allShizi, 4).forEach((ch, idx) => {
+          blocks.push({ id: uid(), code: 'C1', title: `看圖寫字${chunkArray(allShizi, 4).length > 1 ? `（${idx + 1}）` : ''}`, instr: '（全範圍識字）', items: ch.map(w => ({ icon: w })) });
+        });
+        // 2. ALL 識字 in C7 寫寫看 (3 rows per block)
+        chunkArray(allShizi, 3).forEach((ch, idx) => {
+          blocks.push({ id: uid(), code: 'C7', title: `寫寫看${chunkArray(allShizi, 3).length > 1 ? `（${idx + 1}）` : ''}`, instr: '先描灰字一次，再在空格內寫五次。', items: ch.map(c => ({ char: c, blankCount: 5 })) });
+        });
+        // 3. ALL 認字 in C3 看圖圈字 (3 per block -> 100% of every 認字 covered!)
+        chunkArray(shuffleArr(allRenzi), 3).forEach((ch, idx) => {
+          blocks.push({
+            id: uid(), code: 'C3', title: `看圖圈字（${idx + 1}）`, instr: '',
+            items: ch.map(w => {
+              const d = shuffleArr(allRenzi.filter(x => x !== w))[0] || '家';
+              const flip = Math.random() < 0.5;
+              return { icon: w, opt1: flip ? d : w, opt2: flip ? w : d };
+            })
+          });
+        });
+        // 4. ALL selected units' C2 句子配圖連線 & C4 填充
+        selectedUnits.forEach(u => {
+          blocks.push(createDefaultBlock('C2', u, true));
+          blocks.push(createDefaultBlock('C4', u, true));
+        });
+        // 5. ALL compound pairs in C5 (5 per block)
+        chunkArray(shuffleArr(allCompounds), 5).forEach((ch, idx) => {
+          let bot = shuffleArr(ch.map(p => p[1]));
+          if (bot.length > 1 && bot.every((v, i) => v === ch[i][1])) bot.push(bot.shift());
+          blocks.push({ id: uid(), code: 'C5', title: `配詞連線（${idx + 1}）`, instr: '把上排和下排的字連成詞語。', topChars: ch.map(p => p[0]).join(' / '), bottomChars: bot.join(' / ') });
+        });
+        // 6. Reading comprehension for each selected unit
+        selectedUnits.forEach(u => blocks.push(createDefaultBlock('C6', u, false)));
+      }
+      return {
+        blocks,
+        note: `${scope === 'full' ? '全量覆蓋' : '適量全題型'}：${selectedUnits.length} 單元 · 識字 ${allShizi.length} 字 · 認字 ${allRenzi.length} 詞 · 共 ${blocks.length} 大題`
+      };
+    }
+
+    if (subject === '英文') {
+      const allWords = merged.英文.Reading;
+      const allPicSents = [];
+      const seenS = new Set();
+      selectedUnits.forEach(u => {
+        getPicturableEnSentences(u).forEach(s => {
+          if (!seenS.has(s.text)) { seenS.add(s.text); allPicSents.push(s); }
+        });
+      });
+
+      if (scope === 'balanced') {
+        // 適量測驗：覆蓋 E1, E2, E3, E4 (if >=1 picturable), E5, E6 各 1 題
+        blocks.push(createDefaultBlock('E1', merged, true, usedWords));
+        blocks.push(createDefaultBlock('E2', merged, true, usedWords));
+        const uRand = selectedUnits[randInt(0, selectedUnits.length - 1)];
+        blocks.push(createDefaultBlock('E3', uRand, true, usedWords));
+        if (allPicSents.length >= 1) {
+          const picked = pickRandom(allPicSents, Math.min(2, allPicSents.length));
+          blocks.push({
+            id: uid(), code: 'E4', title: 'Circle the correct picture.', instr: '',
+            items: picked.map((sObj, idx) => {
+              const banned = new Set([sObj.answer.toLowerCase()]);
+              if (sObj.answer === 'girl' || sObj.answer === 'sister') { banned.add('girl'); banned.add('sister'); }
+              if (sObj.answer === 'boy' || sObj.answer === 'brother') { banned.add('boy'); banned.add('brother'); }
+              if (sObj.answer === 'cold') banned.add('winter');
+              const dists = pickRandom(allWords.filter(w => !banned.has(w.toLowerCase())), 2);
+              const pics = shuffleArr([sObj.answer, ...dists]).join(', ');
+              return sObj.mode === 'bubble'
+                ? { mode: 'bubble', speaker: idx % 2 === 0 ? 'boy_talk' : 'girl_talk', text: sObj.text, pics }
+                : { mode: 'sentence', text: `${idx + 1}. ${sObj.text}`, pics };
+            })
+          });
+        }
+        blocks.push(createDefaultBlock('E5', uRand, true, usedWords));
+        blocks.push(createDefaultBlock('E6', uRand, true, usedWords));
+      } else {
+        // 全量測驗：100% 覆蓋所有已選單元的全部 Reading 單字、Writing 字母與可配圖 Sentence
+        // 1. ALL Reading words split across E1 (2 per block) & E2 (4 per block)
+        const half = Math.ceil(allWords.length / 2);
+        const e1Words = allWords.slice(0, half);
+        const e2Words = allWords.slice(half);
+        const numMap = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+        chunkArray(e1Words, 2).forEach((ch, idx) => {
+          blocks.push({
+            id: uid(), code: 'E1', title: `Circle the correct word. (${idx + 1})`, instr: '',
+            items: ch.map(w => {
+              const d = shuffleArr(allWords.filter(x => x !== w))[0] || 'book';
+              const flip = Math.random() < 0.5;
+              if (numMap[w]) return { kind: 'number', value: String(numMap[w]), opt1: flip ? d : w, opt2: flip ? w : d };
+              return { kind: 'icon', value: w, opt1: flip ? d : w, opt2: flip ? w : d };
+            })
+          });
+        });
+        chunkArray(e2Words.length ? e2Words : allWords, 4).forEach((ch, idx) => {
+          const usedL = new Set();
+          const wrongIdx = ch.length > 1 ? 1 : -1;
+          ch.forEach((w, i) => { if (i !== wrongIdx) usedL.add(w.toLowerCase()); });
+          blocks.push({
+            id: uid(), code: 'E2', title: `Draw a "o" or "x". (${idx + 1})`, instr: '',
+            items: ch.map((w, i) => {
+              let label = w;
+              if (i === wrongIdx) {
+                const avail = shuffleArr(allWords.filter(x => x.toLowerCase() !== w.toLowerCase() && !usedL.has(x.toLowerCase())));
+                if (avail.length) { label = avail[0]; usedL.add(label.toLowerCase()); }
+              }
+              return numMap[w] ? { kind: 'number', value: String(numMap[w]), label } : { kind: 'icon', value: w, label };
+            })
+          });
+        });
+        // 2. Writing (E3 + E6) for every selected unit
+        selectedUnits.forEach(u => {
+          blocks.push(createDefaultBlock('E3', u, true));
+          blocks.push(createDefaultBlock('E6', u, true));
+        });
+        // 3. ALL picturable sentences in E4 (2 per block)
+        chunkArray(allPicSents, 2).forEach((ch, idx) => {
+          blocks.push({
+            id: uid(), code: 'E4', title: `Circle the correct picture. (${idx + 1})`, instr: '',
+            items: ch.map((sObj, i) => {
+              const banned = new Set([sObj.answer.toLowerCase()]);
+              if (sObj.answer === 'girl' || sObj.answer === 'sister') { banned.add('girl'); banned.add('sister'); }
+              if (sObj.answer === 'boy' || sObj.answer === 'brother') { banned.add('boy'); banned.add('brother'); }
+              if (sObj.answer === 'cold') banned.add('winter');
+              const dists = pickRandom(allWords.filter(w => !banned.has(w.toLowerCase())), 2);
+              const pics = shuffleArr([sObj.answer, ...dists]).join(', ');
+              return sObj.mode === 'bubble'
+                ? { mode: 'bubble', speaker: i % 2 === 0 ? 'boy_talk' : 'girl_talk', text: sObj.text, pics }
+                : { mode: 'sentence', text: `${i + 1}. ${sObj.text}`, pics };
+            })
+          });
+        });
+        // 4. Odd one (E5) for each selected unit
+        selectedUnits.forEach(u => blocks.push(createDefaultBlock('E5', u, true)));
+      }
+      return {
+        blocks,
+        note: `${scope === 'full' ? '全量覆蓋' : '適量全題型'}：${selectedUnits.length} 單元 · Reading ${allWords.length} 詞 · 可配圖句子 ${allPicSents.length} 句 · 共 ${blocks.length} 大題`
+      };
+    }
+
+    // 數學：依已選單元的真實數學學習範圍組卷
+    const unitIds = new Set(selectedUnits.map(u => u.id));
+    if (scope === 'balanced') {
+      // 適量測驗：涵蓋所有已選單元涉及的數學題型各 1 題
+      const typeToUnit = new Map();
+      const mapRules = {
+        1: ['M1', 'M11', 'M4', 'M5', 'M6', 'M10'],
+        2: ['M3', 'M2', 'M4', 'M7', 'M6'],
+        3: ['M3', 'M5', 'M6', 'M8', 'M9'],
+        4: ['M10', 'M3', 'M6', 'M11', 'M12']
+      };
+      selectedUnits.forEach(u => {
+        (mapRules[u.id] || ['M1', 'M2', 'M3', 'M4']).forEach(code => {
+          if (!typeToUnit.has(code)) typeToUnit.set(code, u);
+        });
+      });
+      typeToUnit.forEach((u, code) => blocks.push(createDefaultBlock(code, u, true)));
+    } else {
+      // 全量測驗：每個已選單元的所有數學核心題型全部完整收錄
+      const fullRules = {
+        1: ['M1', 'M11', 'M4', 'M5', 'M6', 'M10'],
+        2: ['M3', 'M2', 'M4', 'M5', 'M6', 'M7'],
+        3: ['M3', 'M4', 'M5', 'M6', 'M8', 'M9'],
+        4: ['M10', 'M3', 'M2', 'M6', 'M11', 'M12']
+      };
+      selectedUnits.forEach(u => {
+        (fullRules[u.id] || ['M1', 'M2', 'M3', 'M4']).forEach(code => {
+          const b = createDefaultBlock(code, u, true);
+          b.title = `${b.title}（${u.name}）`;
+          blocks.push(b);
+        });
+      });
+    }
+    return {
+      blocks,
+      note: `${scope === 'full' ? '全量覆蓋' : '適量全題型'}：${selectedUnits.length} 單元 · 涵蓋全部數學學習目標 · 共 ${blocks.length} 大題`
+    };
+  }
+
+  /* Smart A4 Multi-Page Paginator (keeps every page crisp & unclipped!) */
+  function getBlockWeight(b) {
+    if (b.code === 'C7') return 42 * Math.max(1, (b.items?.length || 3) / 3); // Large 6-box rows
+    if (b.code === 'M1' || b.code === 'M6') return 46;
+    if (b.code === 'C6' || b.code === 'M4' || b.code === 'M10') return 38;
+    if (b.code === 'C2' || b.code === 'C5' || b.code === 'E4' || b.code === 'E6') return 34;
+    return 28;
+  }
+
+  function paginateExamBlocks(blocks) {
+    if (state.appMode !== 'exam') return [blocks];
+    const pages = [];
+    let cur = [], curWeight = 0;
+    const MAX_W_FIRST = 92; // page 1 has full header + student fields
+    const MAX_W_NEXT = 104;
+    blocks.forEach(b => {
+      const w = getBlockWeight(b);
+      const limit = pages.length === 0 ? MAX_W_FIRST : MAX_W_NEXT;
+      if (cur.length > 0 && (curWeight + w > limit || cur.length >= 3)) {
+        pages.push(cur);
+        cur = [b];
+        curWeight = w;
+      } else {
+        cur.push(b);
+        curWeight += w;
+      }
+    });
+    if (cur.length > 0) pages.push(cur);
+    return pages.length ? pages : [[]];
+  }
+
+  /* =========================================================================
      STATE
      ========================================================================= */
   const state = {
     terms: [BUILTIN_K2_TERM1],
     activeTermId: 'k2-term1',
     activeUnitId: 2, // Open on Unit 2 so user immediately sees exact 2026-2027 layout!
+    appMode: 'worksheet', // 'worksheet' | 'exam'
+    examUnitIds: [1, 2],
+    examScope: 'balanced', // 'balanced' (適量測驗) | 'full' (全量測驗)
+    examCoverageNote: '',
     activeSubject: '中文',
     presetMode: 'v1',
     wsTitle: '',
@@ -1683,43 +2056,57 @@
   }
 
   function renderWorksheetPreview() {
-    const sheet = document.getElementById('a4-sheet');
-    const scaler = document.getElementById('a4-content-scaler');
+    const container = document.getElementById('a4-pages-container');
+    const pages = paginateExamBlocks(state.blocks);
+    const totalPages = pages.length;
+    const isEn = state.activeSubject === '英文';
+    let globalIdx = 0;
 
-    sheet.classList.toggle('en-font', state.activeSubject === '英文');
-    sheet.classList.remove('density-compact', 'density-normal', 'density-spacious');
-    sheet.classList.add(`density-${state.density}`);
+    container.innerHTML = pages.map((pageBlocks, pIdx) => {
+      const isFirst = pIdx === 0;
+      const isLast = pIdx === totalPages - 1;
+      let inner = '';
 
-    let html = '';
-    if (state.showThemeTitle) {
-      html += `<div class="ws-top-header">
-        <div class="ws-top-subtitle">${escapeHtml(state.wsTitle)}</div>
-        ${state.wsTag ? `<div class="ws-top-unit">${escapeHtml(state.wsTag)}</div>` : ''}
+      if (totalPages > 1) {
+        inner += `<div class="ws-page-num">${isEn ? `Page ${pIdx + 1} / ${totalPages}` : `第 ${pIdx + 1} 頁 ／ 共 ${totalPages} 頁`}</div>`;
+      }
+
+      if (isFirst && state.showThemeTitle) {
+        inner += `<div class="ws-top-header">
+          <div class="ws-top-subtitle">${escapeHtml(state.wsTitle)}</div>
+          ${state.wsTag ? `<div class="ws-top-unit">${escapeHtml(state.wsTag)}</div>` : ''}
+        </div>`;
+      } else if (!isFirst) {
+        inner += `<div style="font-size:10.5pt;color:#444;border-bottom:0.8pt solid #999;padding-bottom:1.5mm;margin-bottom:3mm;">${escapeHtml(state.wsTitle)}（續）</div>`;
+      }
+
+      if (isFirst && state.showStudentFields) {
+        inner += `<div class="ws-student-row">
+          <span>${isEn ? 'Date:' : '日期：'}<span class="ws-line"></span></span>
+          <span>${isEn ? 'Name:' : '姓名：'}<span class="ws-line"></span></span>
+          <span>${isEn ? 'Class:' : '班別：'}<span class="ws-line short"></span></span>
+        </div>`;
+      }
+
+      inner += `<div style="margin-top:3.5mm;flex:1;">`;
+      if (pageBlocks.length === 0) {
+        inner += `<div style="margin-top:40mm;text-align:center;color:#888;font-size:13pt;">尚無題目，請點擊左側按鈕生成或新增題目。</div>`;
+      } else {
+        inner += pageBlocks.map(b => renderBlockToSheet(b, globalIdx++)).join('');
+      }
+      inner += `</div>`;
+
+      if (isLast) {
+        inner += `<div class="ws-footer-end">${isEn ? '~The End~' : '~完~'}</div>`;
+      }
+
+      const s = state.contentScale / 100;
+      return `<div class="a4-sheet density-${state.density}${isEn ? ' en-font' : ''}">
+        <div class="a4-content-scaler" style="transform:scale(${s});width:${100 / s}%;">${inner}</div>
       </div>`;
-    }
-    if (state.showStudentFields) {
-      const isEn = state.activeSubject === '英文';
-      html += `<div class="ws-student-row">
-        <span>${isEn ? 'Date:' : '日期：'}<span class="ws-line"></span></span>
-        <span>${isEn ? 'Name:' : '姓名：'}<span class="ws-line"></span></span>
-        <span>${isEn ? 'Class:' : '班別：'}<span class="ws-line short"></span></span>
-      </div>`;
-    }
+    }).join('');
 
-    html += `<div style="margin-top:3.5mm;flex:1;">`;
-    if (state.blocks.length === 0) {
-      html += `<div style="margin-top:40mm;text-align:center;color:#888;font-size:13pt;">尚無題目，請點擊左側「新增題目」開始製作。</div>`;
-    } else {
-      html += state.blocks.map((b, i) => renderBlockToSheet(b, i)).join('');
-    }
-    html += `</div>`;
-    html += `<div class="ws-footer-end">${state.activeSubject === '英文' ? '~The End~' : '~完~'}</div>`;
-
-    scaler.innerHTML = html;
-    const s = state.contentScale / 100;
-    scaler.style.transform = `scale(${s})`;
-    scaler.style.width = `${100 / s}%`;
-
+    // Live QA Audit Badge
     const qaIssues = runWorksheetAudit(state.blocks);
     const qaEl = document.getElementById('qa-audit-badge');
     if (qaEl) {
@@ -1733,30 +2120,38 @@
         qaEl.title = qaIssues.join('\n');
       }
     }
+
     requestAnimationFrame(() => { checkA4Overflow(); updateStageZoom(); });
   }
 
   function checkA4Overflow() {
-    const sheet = document.getElementById('a4-sheet');
-    const scaler = document.getElementById('a4-content-scaler');
+    const sheets = document.querySelectorAll('#a4-pages-container .a4-sheet');
     const badge = document.getElementById('a4-fit-badge');
     const btnAuto = document.getElementById('btn-autofit-a4');
     const dot = document.getElementById('mobile-fit-dot');
 
-    const st = getComputedStyle(sheet);
-    const maxH = sheet.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
-    const actualH = scaler.scrollHeight * (state.contentScale / 100);
-    state.isOverflowing = actualH > maxH + 3;
-    sheet.classList.toggle('overflowing', state.isOverflowing);
+    let anyOverflow = false;
+    sheets.forEach(sheet => {
+      const scaler = sheet.querySelector('.a4-content-scaler');
+      if (!scaler) return;
+      const st = getComputedStyle(sheet);
+      const maxH = sheet.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
+      const actualH = scaler.scrollHeight * (state.contentScale / 100);
+      const over = actualH > maxH + 4;
+      sheet.classList.toggle('overflowing', over);
+      if (over) anyOverflow = true;
+    });
 
-    if (state.isOverflowing) {
+    state.isOverflowing = anyOverflow;
+    const total = sheets.length || 1;
+    if (anyOverflow) {
       badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300';
-      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>內容超出 A4 一版';
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span>有頁面超出 A4（共 ${total} 頁）`;
       btnAuto.classList.remove('hidden'); btnAuto.classList.add('inline-flex');
       dot.className = 'w-2 h-2 rounded-full bg-amber-500';
     } else {
       badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>符合 A4 一版';
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${total > 1 ? `A4 測驗卷（共 ${total} 頁）` : '符合 A4 一版'}`;
       btnAuto.classList.add('hidden'); btnAuto.classList.remove('inline-flex');
       dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
     }
@@ -1765,60 +2160,71 @@
   function autoFitToA4() {
     state.density = 'compact';
     document.getElementById('select-density').value = 'compact';
-    const sheet = document.getElementById('a4-sheet');
-    const scaler = document.getElementById('a4-content-scaler');
-    scaler.style.transform = 'scale(1)'; scaler.style.width = '100%';
-    sheet.classList.remove('density-normal', 'density-spacious'); sheet.classList.add('density-compact');
-    const st = getComputedStyle(sheet);
-    const maxH = sheet.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
-    const rawH = scaler.scrollHeight;
-    state.contentScale = rawH > maxH ? Math.max(72, Math.floor((maxH / rawH) * 97)) : 100;
+    const sheets = document.querySelectorAll('#a4-pages-container .a4-sheet');
+    let worstRatio = 1;
+    sheets.forEach(sheet => {
+      const scaler = sheet.querySelector('.a4-content-scaler');
+      if (!scaler) return;
+      scaler.style.transform = 'scale(1)'; scaler.style.width = '100%';
+      sheet.classList.remove('density-normal', 'density-spacious'); sheet.classList.add('density-compact');
+      const st = getComputedStyle(sheet);
+      const maxH = sheet.clientHeight - (parseFloat(st.paddingTop) || 0) - (parseFloat(st.paddingBottom) || 0);
+      if (scaler.scrollHeight > maxH) worstRatio = Math.min(worstRatio, maxH / scaler.scrollHeight);
+    });
+    state.contentScale = worstRatio < 1 ? Math.max(72, Math.floor(worstRatio * 96)) : 100;
     document.getElementById('range-content-scale').value = state.contentScale;
     document.getElementById('label-content-scale').textContent = `${state.contentScale}%`;
     saveState(); renderWorksheetPreview();
-    showToast(`已自動縮放至 ${state.contentScale}% 以符合 A4 一版`);
+    showToast(`已自動縮放至 ${state.contentScale}% 以符合 A4 版面`);
   }
 
   function updateStageZoom() {
     const area = document.getElementById('preview-scroll-area');
     const box = document.getElementById('a4-scale-box');
-    const sheet = document.getElementById('a4-sheet');
+    const container = document.getElementById('a4-pages-container');
+    const firstSheet = container ? container.querySelector('.a4-sheet') : null;
     const wrapper = document.getElementById('a4-stage-wrapper');
     const label = document.getElementById('zoom-label');
-    if (!area || area.clientWidth === 0) return;
-    const scale = state.zoomMode === 'auto' ? Math.min(1, Math.max(260, area.clientWidth - 28) / (sheet.offsetWidth || 794)) : state.zoomMode;
+    if (!area || area.clientWidth === 0 || !firstSheet) return;
+    const scale = state.zoomMode === 'auto' ? Math.min(1, Math.max(260, area.clientWidth - 28) / (firstSheet.offsetWidth || 794)) : state.zoomMode;
     label.textContent = `${Math.round(scale * 100)}%`;
     box.style.transform = `scale(${scale})`;
-    wrapper.style.height = `${Math.ceil((sheet.offsetHeight || 1123) * scale)}px`;
+    wrapper.style.height = `${Math.ceil((container.offsetHeight || 1123) * scale)}px`;
   }
 
   /* =========================================================================
-     A4 PDF & STANDALONE HTML EXPORT
+     MULTI-PAGE A4 PDF & STANDALONE HTML EXPORT
      ========================================================================= */
   async function exportA4Pdf() {
     const statusEl = document.getElementById('print-modal-status');
-    const sheet = document.getElementById('a4-sheet');
-    if (typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+    const sheets = Array.from(document.querySelectorAll('#a4-pages-container .a4-sheet'));
+    if (!sheets.length || typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
       if (statusEl) statusEl.textContent = 'PDF 函式庫載入中，請稍候或使用系統列印。';
       return;
     }
-    if (statusEl) statusEl.textContent = '正在生成高解析 A4 單頁 PDF...';
-    showToast('正在生成 A4 單頁 PDF...');
+    if (statusEl) statusEl.textContent = `正在生成高解析 A4 PDF（共 ${sheets.length} 頁），請稍候...`;
+    showToast(`正在生成 A4 PDF（共 ${sheets.length} 頁）...`);
 
     const wrap = document.createElement('div');
-    wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:210mm;height:297mm;background:#fff;z-index:-1;';
-    const clone = sheet.cloneNode(true);
-    clone.classList.remove('overflowing'); clone.style.boxShadow = 'none'; clone.style.outline = 'none';
-    wrap.appendChild(clone); document.body.appendChild(wrap);
+    wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:210mm;background:#fff;z-index:-1;';
+    document.body.appendChild(wrap);
 
     try {
-      const canvas = await window.html2canvas(clone, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
-      const fname = `${state.activeSubject}_${getActiveUnit().name}_A4工作紙.pdf`;
+      for (let i = 0; i < sheets.length; i++) {
+        wrap.innerHTML = '';
+        const clone = sheets[i].cloneNode(true);
+        clone.classList.remove('overflowing'); clone.style.boxShadow = 'none'; clone.style.outline = 'none';
+        wrap.appendChild(clone);
+        const canvas = await window.html2canvas(clone, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+        if (i > 0) pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+      }
+      const suffix = state.appMode === 'exam' ? `測驗卷_${state.examScope === 'full' ? '全量' : '適量'}_共${sheets.length}頁` : `${getActiveUnit().name}_A4工作紙`;
+      const fname = `${state.activeSubject}_${suffix}.pdf`;
       pdf.save(fname);
-      if (statusEl) statusEl.textContent = `✓ 已下載「${fname}」。`;
+      if (statusEl) statusEl.textContent = `✓ 已下載「${fname}」（共 ${sheets.length} 頁 A4）。`;
       showToast(`已下載 A4 PDF：${fname}`);
     } catch (err) {
       if (statusEl) statusEl.textContent = `生成失敗：${err.message}`;
@@ -1828,12 +2234,12 @@
   }
 
   function exportStandalonePrintHtml() {
-    const sheet = document.getElementById('a4-sheet');
+    const pagesHtml = document.getElementById('a4-pages-container').innerHTML;
     const styleEl = document.querySelector('style');
-    const standalone = `<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${escapeHtml(state.wsTitle)}</title><style>${styleEl.textContent} body{background:#e2e8f0;display:flex;flex-direction:column;align-items:center;padding:16px;} .pbar{margin-bottom:14px;} .pbtn{background:#4f46e5;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;} @media print{body{background:#fff;padding:0;} .pbar{display:none!important;}}</style></head><body><div class="pbar no-print"><button class="pbtn" onclick="window.print()">🖨️ 立即列印 A4 一版</button></div>${sheet.outerHTML}</body></html>`;
+    const standalone = `<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${escapeHtml(state.wsTitle)}</title><style>${styleEl.textContent} body{background:#e2e8f0;display:flex;flex-direction:column;align-items:center;padding:16px;} .pbar{margin-bottom:14px;} .pbtn{background:#4f46e5;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;} @media print{body{background:#fff;padding:0;} .pbar{display:none!important;}}</style></head><body><div class="pbar no-print"><button class="pbtn" onclick="window.print()">🖨️ 立即列印 A4</button></div><div class="a4-pages-stack">${pagesHtml}</div></body></html>`;
     const blob = new Blob([standalone], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `${state.activeSubject}_${getActiveUnit().name}_A4列印版.html`;
+    a.download = `${state.activeSubject}_${state.appMode === 'exam' ? '測驗卷' : getActiveUnit().name}_A4列印版.html`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     showToast('已下載獨立 A4 列印網頁 (.html)');
   }
@@ -1884,6 +2290,28 @@
         ? 'px-2.5 py-1.5 rounded-md text-xs font-semibold border border-indigo-600 bg-indigo-50 text-indigo-700 transition cursor-pointer'
         : 'px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition cursor-pointer';
     });
+
+    // Mode switcher UI state
+    const isExam = state.appMode === 'exam';
+    document.getElementById('btn-mode-worksheet').className = `py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${!isExam ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+    document.getElementById('btn-mode-exam').className = `py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${isExam ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+    document.getElementById('single-unit-wrapper').classList.toggle('hidden', isExam);
+    document.getElementById('single-ws-controls').classList.toggle('hidden', isExam);
+    document.getElementById('exam-config-panel').classList.toggle('hidden', !isExam);
+
+    if (isExam) {
+      document.getElementById('exam-unit-checkboxes').innerHTML = term.units.map(u => {
+        const checked = state.examUnitIds.includes(u.id);
+        return `<label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition ${checked ? 'border-indigo-500 bg-indigo-50 text-indigo-800 font-semibold' : 'border-slate-200 bg-slate-50 text-slate-600'}">
+          <input type="checkbox" data-exam-unit="${u.id}" ${checked ? 'checked' : ''} class="rounded text-indigo-600" />
+          <span class="truncate">${escapeHtml(u.name)}</span>
+        </label>`;
+      }).join('');
+
+      document.getElementById('btn-exam-scope-balanced').className = `p-2.5 rounded-lg border text-left transition cursor-pointer ${state.examScope === 'balanced' ? 'border-indigo-600 bg-indigo-50 text-indigo-800 ring-1 ring-indigo-300' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'}`;
+      document.getElementById('btn-exam-scope-full').className = `p-2.5 rounded-lg border text-left transition cursor-pointer ${state.examScope === 'full' ? 'border-indigo-600 bg-indigo-50 text-indigo-800 ring-1 ring-indigo-300' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'}`;
+      document.getElementById('exam-coverage-bar').textContent = state.examCoverageNote || '勾選單元並按「生成／重新隨機組卷」';
+    }
 
     document.getElementById('input-ws-title').value = state.wsTitle;
     document.getElementById('input-ws-tag').value = state.wsTag;
@@ -2041,7 +2469,67 @@
   /* =========================================================================
      EVENTS
      ========================================================================= */
+  function rebuildActiveExam(showMsg = true) {
+    const term = getActiveTerm();
+    const selectedUnits = term.units.filter(u => state.examUnitIds.includes(u.id));
+    if (!selectedUnits.length) { showToast('請至少剔選 1 個學習單元'); return; }
+    const res = generateCustomExam(state.activeSubject, selectedUnits, state.examScope);
+    state.blocks = res.blocks;
+    state.examCoverageNote = res.note;
+    const isEn = state.activeSubject === '英文';
+    const scopeLabel = state.examScope === 'full' ? (isEn ? 'Full Assessment' : '全量測驗卷') : (isEn ? 'Comprehensive Assessment' : '綜合測驗卷');
+    state.wsTitle = isEn ? `K2 English ${scopeLabel}` : `幼低${state.activeSubject}${scopeLabel}`;
+    state.wsTag = isEn ? selectedUnits.map(u => `Unit ${u.id}`).join(' + ') : selectedUnits.map(u => u.name).join('、');
+    state.contentScale = 100;
+    state.density = 'normal';
+    state.expandedBlockId = null;
+    saveState();
+    renderAll();
+    if (showMsg) showToast(`已生成「${state.wsTitle}」（${res.blocks.length} 大題）`);
+  }
+
   function bindEvents() {
+    // Mode switching: Single Worksheet vs Custom Exam
+    document.getElementById('btn-mode-worksheet').addEventListener('click', () => {
+      if (state.appMode === 'worksheet') return;
+      state.appMode = 'worksheet';
+      syncDefaultHeader();
+      loadPageBlocksOrGenerate(false, false);
+      state.expandedBlockId = null;
+      saveState(); renderAll();
+    });
+    document.getElementById('btn-mode-exam').addEventListener('click', () => {
+      if (state.appMode === 'exam') return;
+      state.appMode = 'exam';
+      const term = getActiveTerm();
+      if (!state.examUnitIds.length) state.examUnitIds = term.units.map(u => u.id);
+      rebuildActiveExam(false);
+    });
+    document.getElementById('exam-unit-checkboxes').addEventListener('change', e => {
+      const cb = e.target.closest('[data-exam-unit]');
+      if (!cb) return;
+      const id = Number(cb.dataset.examUnit) || cb.dataset.examUnit;
+      if (cb.checked) { if (!state.examUnitIds.includes(id)) state.examUnitIds.push(id); }
+      else { state.examUnitIds = state.examUnitIds.filter(x => x !== id); }
+      renderTopSelectors();
+    });
+    document.getElementById('btn-exam-select-all').addEventListener('click', () => {
+      state.examUnitIds = getActiveTerm().units.map(u => u.id);
+      rebuildActiveExam(true);
+    });
+    document.getElementById('btn-exam-select-clear').addEventListener('click', () => {
+      state.examUnitIds = [getActiveTerm().units[0].id];
+      rebuildActiveExam(true);
+    });
+    document.getElementById('btn-exam-scope-balanced').addEventListener('click', () => {
+      state.examScope = 'balanced';
+      rebuildActiveExam(true);
+    });
+    document.getElementById('btn-exam-scope-full').addEventListener('click', () => {
+      state.examScope = 'full';
+      rebuildActiveExam(true);
+    });
+    document.getElementById('btn-generate-exam').addEventListener('click', () => rebuildActiveExam(true));
     document.getElementById('btn-print-top').addEventListener('click', () => { document.getElementById('print-modal-status').textContent = ''; openModal('modal-print'); });
     document.getElementById('btn-quick-pdf').addEventListener('click', exportA4Pdf);
     document.getElementById('btn-export-a4-pdf').addEventListener('click', exportA4Pdf);
@@ -2085,6 +2573,7 @@
     document.getElementById('subject-tabs').addEventListener('click', e => {
       const btn = e.target.closest('[data-subject]'); if (!btn) return;
       state.activeSubject = btn.dataset.subject;
+      if (state.appMode === 'exam') { rebuildActiveExam(false); return; }
       syncDefaultHeader(); loadPageBlocksOrGenerate(false, false); state.expandedBlockId = null; saveState(); renderAll();
     });
     ['v1', 'v2', 'v3'].forEach(m => {
