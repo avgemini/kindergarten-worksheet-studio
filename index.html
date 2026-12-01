@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.4</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.5</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
@@ -259,7 +259,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.4</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.5</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -633,7 +633,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.4 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.5 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -671,8 +671,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.2.4';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_4';
+  const APP_VERSION = '3.2.5';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_5';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -860,7 +860,7 @@
       { code: 'C1', name: '看圖寫字（識字專用）', desc: '嚴格只抽「識字」字庫，上圖下大寫字格' },
       { code: 'C2', name: '句子配圖連線', desc: '左句子＋圓點 ↔ 右圖片＋圓點' },
       { code: 'C3', name: '看圖圈字（三格二選一）', desc: '3 欄上圖下兩個詞語方格供圈選' },
-      { code: 'C4', name: '填充（橫線填字）', desc: '句子橫線填充（如：媽媽用＿＿切西瓜）' },
+      { code: 'C4', name: '看圖填充（識字專用）', desc: '嚴格只考「識字」字庫，右側附對應答案提示圖' },
       { code: 'C5', name: '配詞連線（上下兩排）', desc: '上排 5 字與下排 5 字連線配詞' },
       { code: 'C6', name: '閱讀理解（短文＋選擇題）', desc: '左側短文配右側 3 個虛線選擇題框' },
       { code: 'C7', name: '寫寫看（識字描紅）', desc: '嚴格只抽「識字」，每題一行：描灰字 1 次＋寫 5 次（共 6 格）' }
@@ -1029,43 +1029,41 @@
         return { id: uid(), code: 'C3', title: '看圖圈字', instr: '', items };
       }
       case 'C4': {
+        // STRICT 識字-ONLY (current unit + learned units 識字; NEVER 認字!)
         const banks = {
           1: [
-            { text: '我有一雙＿＿＿＿。', icon: '手' },
-            { text: '我有一雙＿＿＿＿。', icon: '腳' },
-            { text: '我是＿＿＿＿孩子。', icon: 'boy' },
-            { text: '我的＿＿＿＿會看書。', icon: '眼睛' },
-            { text: '我的＿＿＿＿會聽聲音。', icon: '耳朵' },
-            { text: '天上有一個大＿＿＿＿。', icon: '日' }
+            { text: '小鳥飛到樹＿＿＿＿。', icon: '上', answer: '上' },
+            { text: '我的＿＿＿＿裏有牙齒和舌頭。', icon: '口', answer: '口' },
+            { text: '媽媽買了一個蛋糕，為我慶祝生＿＿＿＿。', icon: '日', answer: '日' },
+            { text: '我們一起＿＿＿＿學去。', icon: '上', answer: '上' },
+            { text: '天上有一個圓圓的＿＿＿＿。', icon: '日', answer: '日' }
           ],
           2: [
-            { text: '我愛我的＿＿＿＿。', icon: '媽媽' },
-            { text: '我會抹＿＿＿＿。', icon: '桌子' },
-            { text: '彎彎的＿＿＿＿亮掛在天上。', icon: '月' },
-            { text: '＿＿＿＿帶我去公園。', icon: '爸爸' },
-            { text: '家裏有一張＿＿＿＿。', icon: '椅子' },
-            { text: '我愛我的＿＿＿＿。', icon: '祖母' }
+            { text: '彎彎的＿＿＿＿亮像一根香蕉。', icon: '月', answer: '月' },
+            { text: '小鳥在＿＿＿＿空中展翅高飛。', icon: '天', answer: '天' },
+            { text: '公園裏有很多＿＿＿＿在散步。', icon: '人', answer: '人' },
+            { text: '我的＿＿＿＿裏有牙齒和舌頭。', icon: '口', answer: '口' },
+            { text: '媽媽買了一個蛋糕，為我慶祝生＿＿＿＿。', icon: '日', answer: '日' }
           ],
           3: [
-            { text: '媽媽用＿＿＿＿切西瓜。', icon: '刀' },
-            { text: '＿＿＿＿真美味。', icon: '蛋' },
-            { text: '爸爸去超級市場買＿＿＿＿。', icon: '米' },
-            { text: '哥哥最愛吃＿＿＿＿。', icon: '豆' },
-            { text: '晚餐有好喝的＿＿＿＿。', icon: 'soup' },
-            { text: '我最愛吃＿＿＿＿。', icon: 'fish' }
+            { text: '媽媽用＿＿＿＿切西瓜。', icon: '刀', answer: '刀' },
+            { text: '哥哥最愛吃＿＿＿＿。', icon: '豆', answer: '豆' },
+            { text: '爸爸去超級市場買＿＿＿＿。', icon: '米', answer: '米' },
+            { text: '我的＿＿＿＿裏有牙齒和舌頭。', icon: '口', answer: '口' },
+            { text: '媽媽買了一個蛋糕，為我慶祝生＿＿＿＿。', icon: '日', answer: '日' }
           ],
           4: [
-            { text: '我把垃圾放進＿＿＿＿。', icon: '垃圾桶' },
-            { text: '我會用＿＿＿＿抹汗。', icon: '毛巾' },
-            { text: '我們要愛護公園裏的樹＿＿＿＿。', icon: '木' },
-            { text: '婆婆用＿＿＿＿澆花。', icon: '水' },
-            { text: '我們一起把舊＿＿＿＿回收。', icon: '紙' },
-            { text: '我有一雙＿＿＿＿。', icon: '手' }
+            { text: '我有一雙＿＿＿＿。', icon: '手', answer: '手' },
+            { text: '婆婆用＿＿＿＿澆花。', icon: '水', answer: '水' },
+            { text: '我們要愛護公園裏的樹＿＿＿＿。', icon: '木', answer: '木' },
+            { text: '吃飯前我們要先洗＿＿＿＿。', icon: '手', answer: '手' },
+            { text: '媽媽用＿＿＿＿切水果。', icon: '刀', answer: '刀' }
           ]
         };
-        const pool = banks[uId] || (cn.句子 || ['我愛＿＿＿＿。']).map((t, i) => ({ text: t, icon: allCnWords[i % allCnWords.length] || '手' }));
+        const shizi = cn.識字 || ['上', '口', '日'];
+        const pool = banks[uId] || shizi.map(ch => ({ text: `請看右圖寫出「＿＿＿＿」。`, icon: ch, answer: ch }));
         const picked = randomize ? pickRandom(pool, 3) : pool.slice(0, 3);
-        return { id: uid(), code: 'C4', title: '看圖填充', instr: '看看右面的圖片，在橫線上填寫正確的答案。', items: JSON.parse(JSON.stringify(picked)) };
+        return { id: uid(), code: 'C4', title: '看圖填充', instr: '看看右面的圖片，在橫線上填寫正確的字。', items: JSON.parse(JSON.stringify(picked)) };
       }
       case 'C5': {
         const pool = getUnitCompoundPairs(unit);
@@ -1346,6 +1344,15 @@
           }
         });
       }
+      if ((b.code === 'C1' || b.code === 'C4' || b.code === 'C7') && Array.isArray(b.items)) {
+        const allAllowedShizi = new Set((getActiveTerm().units || []).flatMap(u => u.中文?.識字 || []));
+        b.items.forEach(it => {
+          const target = b.code === 'C7' ? it.char : (it.answer || it.icon);
+          if (target && allAllowedShizi.size > 0 && !allAllowedShizi.has(target)) {
+            issues.push(`${tag}：「${target}」屬認字而非識字`);
+          }
+        });
+      }
       if (b.code === 'E4' && Array.isArray(b.items)) {
         b.items.forEach(it => {
           const t = String(it.text || '').trim();
@@ -1361,7 +1368,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.4: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.5: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
