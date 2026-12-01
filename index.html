@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.0</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
-    :root { --a4-w: 210mm; --a4-h: 297mm; }
+    :root { --a4-w: 210mm; --a4-h: 297mm; --font-mult: 1.15; }
     * { box-sizing: border-box; }
     body {
       font-family: "Inter", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
@@ -64,13 +64,13 @@
       position: relative;
     }
     .ws-top-subtitle {
-      font-size: 15pt;
+      font-size: calc(15pt * var(--font-mult));
       font-weight: 700;
       letter-spacing: 0.8px;
       line-height: 1.45;
     }
     .ws-top-unit {
-      font-size: 13pt;
+      font-size: calc(13pt * var(--font-mult));
       font-weight: 600;
       margin-top: 0.5mm;
     }
@@ -78,7 +78,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 12.5pt;
+      font-size: calc(12.5pt * var(--font-mult));
       margin-top: 2mm;
       padding-bottom: 2.5mm;
       border-bottom: 1.1pt solid #000;
@@ -98,12 +98,12 @@
       page-break-inside: avoid;
     }
     .ws-sec-head {
-      font-size: 15.5pt;
+      font-size: calc(15.5pt * var(--font-mult));
       font-weight: 700;
       margin-bottom: var(--item-gap, 2.8mm);
       line-height: 1.35;
     }
-    .ws-sec-head .instr { font-weight: 400; font-size: 14pt; }
+    .ws-sec-head .instr { font-weight: 400; font-size: calc(14pt * var(--font-mult)); }
 
     /* Classic Formal Boxed Tables */
     .ws-tbl {
@@ -140,7 +140,7 @@
     /* Tianzige (Large 6-box single row: 1 trace + 5 blank) */
     .tzg-box {
       width: 25.5mm; height: 25.5mm; border: 1pt solid #000; position: relative;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 36pt;
+      display: inline-flex; align-items: center; justify-content: center; font-size: calc(36pt * var(--font-mult));
       line-height: 1; flex-shrink: 0;
     }
     .tzg-box::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 0.6pt dashed #999; }
@@ -155,7 +155,7 @@
       border: 1.2pt solid #000;
       border-radius: 10px;
       padding: 2.5mm 4mm;
-      font-size: 16pt;
+      font-size: calc(16pt * var(--font-mult));
       font-weight: 600;
       background: #fff;
       position: relative;
@@ -169,7 +169,7 @@
       border-radius: 8px;
       padding: 2.2mm 3.5mm;
       text-align: left;
-      font-size: 15.5pt;
+      font-size: calc(15.5pt * var(--font-mult));
       line-height: 1.48;
       margin-bottom: 2.2mm;
     }
@@ -184,7 +184,7 @@
     .ws-footer-end {
       margin-top: auto;
       text-align: center;
-      font-size: 11pt;
+      font-size: calc(11pt * var(--font-mult));
       padding-top: 2mm;
       letter-spacing: 1px;
     }
@@ -255,7 +255,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.0</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.1</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -474,7 +474,19 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Font Size Controls (A- / A+) -->
+          <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 overflow-hidden" title="調整工作紙文字大小">
+            <button id="btn-font-dec" type="button" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 cursor-pointer">A−</button>
+            <span id="label-font-scale" class="px-1.5 text-[11px] font-mono text-indigo-700 bg-white border-x border-slate-200">115%</span>
+            <button id="btn-font-inc" type="button" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 cursor-pointer">A+</button>
+          </div>
+          <!-- Image Size Controls (圖- / 圖+) -->
+          <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 overflow-hidden" title="調整工作紙圖片大小">
+            <button id="btn-img-dec" type="button" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 cursor-pointer">圖−</button>
+            <span id="label-img-scale" class="px-1.5 text-[11px] font-mono text-emerald-700 bg-white border-x border-slate-200">115%</span>
+            <button id="btn-img-inc" type="button" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 cursor-pointer">圖+</button>
+          </div>
           <button id="btn-quick-pdf" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer transition">
             <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
             下載 A4 PDF
@@ -617,7 +629,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.0 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.1 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -655,8 +667,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.2.0';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2';
+  const APP_VERSION = '3.2.1';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_1';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -780,7 +792,8 @@
     '毛': '毛巾', 'apple': 'cupcake', '空': 'glass_empty', '滿': 'glass_full', '多': 'tree_3', '少': 'tree_1', '肉': 'meat', 'macao (macau)': 'macao', 'macao': 'macao', 'macau': 'macao', '弟弟': 'boy'
   };
 
-  function renderIcon(key, size = 56) {
+  function renderIcon(key, baseSize = 56) {
+    const size = Math.round(baseSize * ((typeof state !== 'undefined' && state.imgScale ? state.imgScale : 115) / 100));
     const clean = String(key || '').trim();
     const mapped = ICON_ALIASES[clean] || ICON_ALIASES[clean.toLowerCase()] || clean;
     const src = REAL_ICONS[clean] || REAL_ICONS[clean.toLowerCase()] || REAL_ICONS[mapped] || REAL_ICONS[mapped.toLowerCase()];
@@ -824,7 +837,7 @@
     if (shapes[clean]) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="display:inline-block;vertical-align:middle;">${shapes[clean]}</svg>`;
     }
-    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border:1pt dashed #666;border-radius:6px;font-size:13pt;font-weight:700;">${escapeHtml(clean.slice(0, 4))}</span>`;
+    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border:1pt dashed #666;border-radius:6px;font-size:calc(13pt * var(--font-mult));font-weight:700;">${escapeHtml(clean.slice(0, 4))}</span>`;
   }
 
   function escapeHtml(s) {
@@ -1344,7 +1357,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.0: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.1: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -1672,6 +1685,8 @@
     showThemeTitle: true,
     density: 'normal',
     contentScale: 100,
+    fontScale: 115,
+    imgScale: 115,
     blocks: [],
     pageCache: {},
     expandedBlockId: null,
@@ -1724,6 +1739,8 @@
           state.wsTag = s.wsTag || '';
           state.density = s.density || 'normal';
           state.contentScale = s.contentScale || 100;
+          if (s.fontScale) state.fontScale = s.fontScale;
+          if (s.imgScale) state.imgScale = s.imgScale;
           state.showStudentFields = s.showStudentFields !== false;
           state.showThemeTitle = s.showThemeTitle !== false;
           return;
@@ -1754,7 +1771,7 @@
         examUnitIds: state.examUnitIds, examScope: state.examScope, examCoverageNote: state.examCoverageNote,
         examBlocks: state.examBlocks, examTitle: state.examTitle, examTag: state.examTag,
         wsTitle: state.wsTitle, wsTag: state.wsTag, showStudentFields: state.showStudentFields,
-        showThemeTitle: state.showThemeTitle, density: state.density, contentScale: state.contentScale,
+        showThemeTitle: state.showThemeTitle, density: state.density, contentScale: state.contentScale, fontScale: state.fontScale, imgScale: state.imgScale,
         wsDensity: state.wsDensity, wsContentScale: state.wsContentScale,
         examDensity: state.examDensity, examContentScale: state.examContentScale,
         blocks: state.blocks, pageCache: state.pageCache
@@ -1794,7 +1811,7 @@
         const items = b.items || [];
         body = `<div style="display:flex;flex-direction:column;gap:3mm;padding:1mm 2mm;">` +
           items.map((it, i) => `<div style="display:grid;grid-template-columns:42% 28% 30%;align-items:center;min-height:20mm;">
-            <div style="display:flex;align-items:center;justify-content:space-between;font-size:17.5pt;padding-right:3mm;">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:calc(17.5pt * var(--font-mult));padding-right:3mm;">
               <span>${i + 1}. ${escapeHtml(it.text)}</span><span class="dot"></span>
             </div>
             <div></div>
@@ -1808,13 +1825,13 @@
         const items = b.items || [];
         body = `<table class="ws-tbl">
           <tr>${items.map(it => `<td colspan="2" style="height:30mm;">${renderIcon(it.icon, 92)}</td>`).join('')}</tr>
-          <tr>${items.map(it => `<td style="height:15mm;font-size:20pt;font-weight:600;">${escapeHtml(it.opt1)}</td><td style="height:15mm;font-size:20pt;font-weight:600;">${escapeHtml(it.opt2)}</td>`).join('')}</tr>
+          <tr>${items.map(it => `<td style="height:15mm;font-size:calc(20pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt1)}</td><td style="height:15mm;font-size:calc(20pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt2)}</td>`).join('')}</tr>
         </table>`;
         break;
       }
       case 'C4': {
         const items = b.items || [];
-        body = `<div style="display:flex;flex-direction:column;gap:3.2mm;font-size:17.5pt;padding:1mm 2mm;">` +
+        body = `<div style="display:flex;flex-direction:column;gap:3.2mm;font-size:calc(17.5pt * var(--font-mult));padding:1mm 2mm;">` +
           items.map((it, i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:4mm;min-height:14mm;">
             <div>${i + 1}. ${escapeHtml(it.text).replace(/＿+/g, '<span class="ws-line" style="min-width:22mm;"></span>')}</div>
             <div style="flex-shrink:0;padding-right:2mm;">${it.icon ? renderIcon(it.icon, 68) : ''}</div>
@@ -1825,11 +1842,11 @@
         const top = String(b.topChars || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
         const bot = String(b.bottomChars || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
         body = `<div style="padding:2mm 4mm;">
-          <div style="display:flex;justify-content:space-between;font-size:23pt;font-weight:600;margin-bottom:2mm;">
+          <div style="display:flex;justify-content:space-between;font-size:calc(23pt * var(--font-mult));font-weight:600;margin-bottom:2mm;">
             ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
           </div>
           <div style="height:22mm;"></div>
-          <div style="display:flex;justify-content:space-between;font-size:23pt;font-weight:600;">
+          <div style="display:flex;justify-content:space-between;font-size:calc(23pt * var(--font-mult));font-weight:600;">
             ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
           </div>
         </div>`;
@@ -1838,7 +1855,7 @@
       case 'C6': {
         const qs = b.questions || [];
         body = `<div style="display:grid;grid-template-columns:36% 64%;gap:4mm;align-items:start;">
-          <div style="font-size:16pt;line-height:1.68;padding:1.5mm 1mm;">
+          <div style="font-size:calc(16pt * var(--font-mult));line-height:1.68;padding:1.5mm 1mm;">
             <div style="font-weight:700;margin-bottom:1.5mm;">${escapeHtml(b.storyTitle || '')}</div>
             <div>${escapeHtml(b.passage || '')}</div>
           </div>
@@ -1864,12 +1881,12 @@
         body = `<table class="ws-tbl">
           <tr>${items.map(it => {
             let content = '';
-            if (it.kind === 'number') content = `<span style="font-size:52pt;font-weight:700;">${escapeHtml(it.value)}</span>`;
+            if (it.kind === 'number') content = `<span style="font-size:calc(52pt * var(--font-mult));font-weight:700;">${escapeHtml(it.value)}</span>`;
             else if (it.kind === 'count') content = `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2mm;">${renderIcon(it.icon, 62).repeat(Math.min(8, Number(it.count) || 5))}</div>`;
             else content = renderIcon(it.value, 100);
             return `<td colspan="2" style="height:34mm;">${content}</td>`;
           }).join('')}</tr>
-          <tr>${items.map(it => `<td style="height:13.5mm;font-size:19pt;font-weight:600;">${escapeHtml(it.opt1)}</td><td style="height:13.5mm;font-size:19pt;font-weight:600;">${escapeHtml(it.opt2)}</td>`).join('')}</tr>
+          <tr>${items.map(it => `<td style="height:13.5mm;font-size:calc(19pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt1)}</td><td style="height:13.5mm;font-size:calc(19pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt2)}</td>`).join('')}</tr>
         </table>`;
         break;
       }
@@ -1878,9 +1895,9 @@
         body = `<table class="ws-tbl">
           <tr>${items.map(it => {
             const topVisual = it.kind === 'number'
-              ? `<div style="font-size:44pt;font-weight:700;line-height:1.15;margin-bottom:2mm;">${escapeHtml(it.value)}</div>`
+              ? `<div style="font-size:calc(44pt * var(--font-mult));font-weight:700;line-height:1.15;margin-bottom:2mm;">${escapeHtml(it.value)}</div>`
               : `<div style="margin-bottom:2mm;">${renderIcon(it.value, 84)}</div>`;
-            return `<td style="height:32mm;">${topVisual}<div style="font-size:18pt;font-weight:600;">${escapeHtml(it.label)}</div></td>`;
+            return `<td style="height:32mm;">${topVisual}<div style="font-size:calc(18pt * var(--font-mult));font-weight:600;">${escapeHtml(it.label)}</div></td>`;
           }).join('')}</tr>
           <tr>${items.map(() => `<td style="height:15mm;"></td>`).join('')}</tr>
         </table>`;
@@ -1889,7 +1906,7 @@
       case 'E3': {
         const letters = String(b.letters || '').split(',').map(s => s.trim()).filter(Boolean);
         body = `<table class="ws-tbl">
-          <tr>${letters.map(l => `<td style="height:19mm;font-size:34pt;font-weight:600;">${escapeHtml(l)}</td>`).join('')}</tr>
+          <tr>${letters.map(l => `<td style="height:19mm;font-size:calc(34pt * var(--font-mult));font-weight:600;">${escapeHtml(l)}</td>`).join('')}</tr>
           <tr>${letters.map(() => `<td class="stave-cell"><div class="stave-lines"><span></span><span></span><span></span><span></span></div></td>`).join('')}</tr>
         </table>`;
         break;
@@ -1901,7 +1918,7 @@
             const pics = String(it.pics || '').split(',').map(s => s.trim()).filter(Boolean);
             const leftHtml = it.mode === 'bubble'
               ? `<div style="display:flex;align-items:center;gap:2.5mm;justify-content:flex-start;padding-left:2mm;">${renderIcon(it.speaker || 'boy_talk', 68)}<span class="ws-bubble">${escapeHtml(it.text)}</span></div>`
-              : `<div style="text-align:left;padding-left:3mm;font-size:18.5pt;font-weight:600;">${escapeHtml(it.text)}</div>`;
+              : `<div style="text-align:left;padding-left:3mm;font-size:calc(18.5pt * var(--font-mult));font-weight:600;">${escapeHtml(it.text)}</div>`;
             return `<tr>
               <td style="width:48%;height:26mm;">${leftHtml}</td>
               <td style="width:52%;height:26mm;">
@@ -1916,8 +1933,8 @@
         body = `<table class="ws-tbl">` +
           items.map((it, i) => {
             const ws = String(it.words || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
-            return `<tr><td style="width:10%;font-size:15pt;font-weight:700;">${i + 1}.</td>` +
-              ws.map(w => `<td style="height:15mm;font-size:18.5pt;font-weight:500;">${escapeHtml(w)}</td>`).join('') + `</tr>`;
+            return `<tr><td style="width:10%;font-size:calc(15pt * var(--font-mult));font-weight:700;">${i + 1}.</td>` +
+              ws.map(w => `<td style="height:15mm;font-size:calc(18.5pt * var(--font-mult));font-weight:500;">${escapeHtml(w)}</td>`).join('') + `</tr>`;
           }).join('') + `</table>`;
         break;
       }
@@ -1925,11 +1942,11 @@
         const top = String(b.topChars || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
         const bot = String(b.bottomChars || '').split(/[\/,，]/).map(s => s.trim()).filter(Boolean);
         body = `<div style="padding:2mm 6mm;">
-          <div style="display:flex;justify-content:space-between;font-size:26pt;font-weight:600;margin-bottom:2mm;">
+          <div style="display:flex;justify-content:space-between;font-size:calc(26pt * var(--font-mult));font-weight:600;margin-bottom:2mm;">
             ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
           </div>
           <div style="height:22mm;"></div>
-          <div style="display:flex;justify-content:space-between;font-size:26pt;font-weight:600;">
+          <div style="display:flex;justify-content:space-between;font-size:calc(26pt * var(--font-mult));font-weight:600;">
             ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
           </div>
         </div>`;
@@ -1952,7 +1969,7 @@
             <div style="width:100%;">
               ${cNums.map(n => `<div style="display:flex;align-items:center;justify-content:center;gap:2.5mm;height:16.5mm;">
                 <span class="dot"></span>
-                <div style="flex:1;height:16.5mm;border:0.95pt solid #000;margin-top:-0.95pt;display:flex;align-items:center;justify-content:center;font-size:23pt;font-weight:700;background:#fff;">${escapeHtml(n)}</div>
+                <div style="flex:1;height:16.5mm;border:0.95pt solid #000;margin-top:-0.95pt;display:flex;align-items:center;justify-content:center;font-size:calc(23pt * var(--font-mult));font-weight:700;background:#fff;">${escapeHtml(n)}</div>
                 <span class="dot"></span>
               </div>`).join('')}
             </div>
@@ -1968,8 +1985,8 @@
         const r1 = String(b.row1 || '').split(',').map(s => s.trim()).filter(Boolean);
         const r2 = String(b.row2 || '').split(',').map(s => s.trim()).filter(Boolean);
         const mkRow = (label, arr) => `<div style="display:flex;align-items:center;gap:3mm;margin-bottom:3mm;">
-          <span style="font-size:15pt;font-weight:700;width:7mm;">${label}</span>
-          <table class="ws-tbl"><tr>${arr.map(v => `<td style="height:15mm;font-size:22pt;font-weight:700;">${v === '_' ? '' : escapeHtml(v)}</td>`).join('')}</tr></table>
+          <span style="font-size:calc(15pt * var(--font-mult));font-weight:700;width:7mm;">${label}</span>
+          <table class="ws-tbl"><tr>${arr.map(v => `<td style="height:15mm;font-size:calc(22pt * var(--font-mult));font-weight:700;">${v === '_' ? '' : escapeHtml(v)}</td>`).join('')}</tr></table>
         </div>`;
         body = mkRow('1.', r1) + mkRow('2.', r2);
         break;
@@ -1983,7 +2000,7 @@
               it.pos === 'mid' ? it.val : '',
               it.pos === 'right' ? it.val : ''
             ];
-            return `<table class="ws-tbl"><tr>${cells.map(c => `<td style="height:15mm;font-size:23pt;font-weight:700;">${escapeHtml(c)}</td>`).join('')}</tr></table>`;
+            return `<table class="ws-tbl"><tr>${cells.map(c => `<td style="height:15mm;font-size:calc(23pt * var(--font-mult));font-weight:700;">${escapeHtml(c)}</td>`).join('')}</tr></table>`;
           }).join('') + `</div>`;
         break;
       }
@@ -1992,16 +2009,16 @@
         body = `<table class="ws-tbl">` +
           items.map((it, i) => `
             <tr>
-              <td rowspan="2" style="width:9%;font-size:14pt;font-weight:700;">${i + 1}.</td>
+              <td rowspan="2" style="width:9%;font-size:calc(14pt * var(--font-mult));font-weight:700;">${i + 1}.</td>
               <td style="width:26%;height:11mm;">${it.hideLeftShape ? '' : renderIcon(it.shape || 'circle', 29).repeat(it.leftCount || 0)}</td>
-              <td rowspan="2" style="width:6%;font-size:18pt;font-weight:700;">+</td>
+              <td rowspan="2" style="width:6%;font-size:calc(18pt * var(--font-mult));font-weight:700;">+</td>
               <td style="width:25%;height:11mm;">${it.hideRightShape ? '' : renderIcon(it.shape || 'circle', 29).repeat(it.rightCount || 0)}</td>
-              <td rowspan="2" style="width:6%;font-size:18pt;font-weight:700;">=</td>
+              <td rowspan="2" style="width:6%;font-size:calc(18pt * var(--font-mult));font-weight:700;">=</td>
               <td style="width:28%;height:11mm;"></td>
             </tr>
             <tr>
-              <td style="height:11mm;font-size:19pt;font-weight:700;">${it.hideLeftNum ? '' : escapeHtml(it.leftCount)}</td>
-              <td style="height:11mm;font-size:19pt;font-weight:700;">${it.hideRightNum ? '' : escapeHtml(it.rightCount)}</td>
+              <td style="height:11mm;font-size:calc(19pt * var(--font-mult));font-weight:700;">${it.hideLeftNum ? '' : escapeHtml(it.leftCount)}</td>
+              <td style="height:11mm;font-size:calc(19pt * var(--font-mult));font-weight:700;">${it.hideRightNum ? '' : escapeHtml(it.rightCount)}</td>
               <td style="height:10mm;"></td>
             </tr>`).join('') + `</table>`;
         break;
@@ -2028,7 +2045,7 @@
         const cards = b.cards || [];
         body = `<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:3.5mm;">` +
           cards.map(c => `<table class="ws-tbl">
-            <tr><td colspan="3" style="border-bottom:none;padding:1.8mm 2mm 1mm;font-size:13.5pt;font-weight:700;">${escapeHtml(c.title)}</td></tr>
+            <tr><td colspan="3" style="border-bottom:none;padding:1.8mm 2mm 1mm;font-size:calc(13.5pt * var(--font-mult));font-weight:700;">${escapeHtml(c.title)}</td></tr>
             <tr>${(c.icons || []).map(ic => `<td style="border-top:none;border-left:none;border-right:none;height:27mm;padding:1mm;">${renderIcon(ic, 78)}</td>`).join('')}</tr>
             <tr><td style="height:10.5mm;"></td><td style="height:10.5mm;"></td><td style="height:10.5mm;"></td></tr>
           </table>`).join('') + `</div>`;
@@ -2047,7 +2064,7 @@
         const items = b.items || [];
         body = `<table class="ws-tbl">` +
           items.map((it, i) => `<tr>
-            <td style="width:7%;font-size:14pt;font-weight:700;">${i + 1}.</td>
+            <td style="width:7%;font-size:calc(14pt * var(--font-mult));font-weight:700;">${i + 1}.</td>
             <td style="width:77%;text-align:left;padding:2mm 3mm;">
               <div style="display:flex;flex-wrap:wrap;gap:2mm;align-items:center;">${renderIcon(it.icon, 44).repeat(Math.min(12, Number(it.count) || 6))}</div>
             </td>
@@ -2061,14 +2078,14 @@
           items.map(it => {
             const nums = String(it.nums || '').split(',').map(s => s.trim()).filter(Boolean);
             return `<div style="display:flex;gap:1.5mm;">
-              <span style="font-size:14pt;font-weight:700;">${escapeHtml(it.label)}</span>
+              <span style="font-size:calc(14pt * var(--font-mult));font-weight:700;">${escapeHtml(it.label)}</span>
               <table class="ws-tbl">
                 <tr><td style="padding:3mm 2mm;">
-                  <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:4mm 2mm;font-size:22pt;font-weight:700;">
+                  <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:4mm 2mm;font-size:calc(22pt * var(--font-mult));font-weight:700;">
                     ${nums.map(n => `<span>${escapeHtml(n)}</span>`).join('')}
                   </div>
                 </td></tr>
-                <tr><td style="font-size:14pt;font-weight:600;padding:2mm;">${escapeHtml(it.prompt)}</td></tr>
+                <tr><td style="font-size:calc(14pt * var(--font-mult));font-weight:600;padding:2mm;">${escapeHtml(it.prompt)}</td></tr>
               </table>
             </div>`;
           }).join('') + `</div>`;
@@ -2082,7 +2099,7 @@
           </td>`).join('')}</tr>
           <tr>${items.map(it => {
             const opts = String(it.opts || '').split('|').map(s => s.trim());
-            return opts.map(o => `<td style="height:13mm;font-size:19pt;font-weight:700;">${escapeHtml(o)}</td>`).join('');
+            return opts.map(o => `<td style="height:13mm;font-size:calc(19pt * var(--font-mult));font-weight:700;">${escapeHtml(o)}</td>`).join('');
           }).join('')}</tr>
         </table>`;
         break;
@@ -2108,6 +2125,11 @@
   }
 
   function renderWorksheetPreview() {
+    document.documentElement.style.setProperty('--font-mult', (state.fontScale / 100).toFixed(2));
+    const fLbl = document.getElementById('label-font-scale');
+    const iLbl = document.getElementById('label-img-scale');
+    if (fLbl) fLbl.textContent = `${state.fontScale}%`;
+    if (iLbl) iLbl.textContent = `${state.imgScale}%`;
     const container = document.getElementById('a4-pages-container');
     const pages = paginateExamBlocks(state.blocks);
     const totalPages = pages.length;
@@ -2129,7 +2151,7 @@
           ${state.wsTag ? `<div class="ws-top-unit">${escapeHtml(state.wsTag)}</div>` : ''}
         </div>`;
       } else if (!isFirst) {
-        inner += `<div style="font-size:10.5pt;color:#444;border-bottom:0.8pt solid #999;padding-bottom:1.5mm;margin-bottom:3mm;">${escapeHtml(state.wsTitle)}（續）</div>`;
+        inner += `<div style="font-size:calc(10.5pt * var(--font-mult));color:#444;border-bottom:0.8pt solid #999;padding-bottom:1.5mm;margin-bottom:3mm;">${escapeHtml(state.wsTitle)}（續）</div>`;
       }
 
       if (isFirst && state.showStudentFields) {
@@ -2142,7 +2164,7 @@
 
       inner += `<div style="margin-top:3mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;">`;
       if (pageBlocks.length === 0) {
-        inner += `<div style="margin-top:40mm;text-align:center;color:#888;font-size:13pt;">尚無題目，請點擊左側按鈕生成或新增題目。</div>`;
+        inner += `<div style="margin-top:40mm;text-align:center;color:#888;font-size:calc(13pt * var(--font-mult));">尚無題目，請點擊左側按鈕生成或新增題目。</div>`;
       } else {
         inner += pageBlocks.map(b => renderBlockToSheet(b, globalIdx++)).join('');
       }
@@ -2309,7 +2331,8 @@
   function exportStandalonePrintHtml() {
     const pagesHtml = document.getElementById('a4-pages-container').innerHTML;
     const styleEl = document.querySelector('style');
-    const standalone = `<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${escapeHtml(state.wsTitle)}</title><style>${styleEl.textContent} body{background:#e2e8f0;display:flex;flex-direction:column;align-items:center;padding:16px;} .pbar{margin-bottom:14px;} .pbtn{background:#4f46e5;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;} @media print{body{background:#fff;padding:0;} .pbar{display:none!important;}}</style></head><body><div class="pbar no-print"><button class="pbtn" onclick="window.print()">🖨️ 立即列印 A4</button></div><div class="a4-pages-stack">${pagesHtml}</div></body></html>`;
+    const fMult = (state.fontScale / 100).toFixed(2);
+    const standalone = `<!DOCTYPE html><html lang="zh-HK" style="--font-mult:${fMult};"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${escapeHtml(state.wsTitle)}</title><style>${styleEl.textContent} body{background:#e2e8f0;display:flex;flex-direction:column;align-items:center;padding:16px;} .pbar{margin-bottom:14px;} .pbtn{background:#4f46e5;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;} @media print{body{background:#fff;padding:0;} .pbar{display:none!important;}}</style></head><body><div class="pbar no-print"><button class="pbtn" onclick="window.print()">🖨️ 立即列印 A4</button></div><div class="a4-pages-stack">${pagesHtml}</div></body></html>`;
     const blob = new Blob([standalone], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = `${state.activeSubject}_${state.appMode === 'exam' ? '測驗卷' : getActiveUnit().name}_A4列印版.html`;
@@ -2685,6 +2708,26 @@
     document.getElementById('btn-zoom-in').addEventListener('click', () => { state.zoomMode = Math.min(1.25, +((state.zoomMode === 'auto' ? 0.8 : state.zoomMode) + 0.1).toFixed(2)); updateStageZoom(); });
     document.getElementById('btn-zoom-out').addEventListener('click', () => { state.zoomMode = Math.max(0.35, +((state.zoomMode === 'auto' ? 0.8 : state.zoomMode) - 0.1).toFixed(2)); updateStageZoom(); });
     document.getElementById('btn-zoom-fit').addEventListener('click', () => { state.zoomMode = 'auto'; updateStageZoom(); });
+    document.getElementById('btn-font-inc').addEventListener('click', () => {
+      state.fontScale = Math.min(150, (state.fontScale || 115) + 5);
+      state.pendingAutoFit = false;
+      saveState(); renderWorksheetPreview();
+    });
+    document.getElementById('btn-font-dec').addEventListener('click', () => {
+      state.fontScale = Math.max(80, (state.fontScale || 115) - 5);
+      state.pendingAutoFit = false;
+      saveState(); renderWorksheetPreview();
+    });
+    document.getElementById('btn-img-inc').addEventListener('click', () => {
+      state.imgScale = Math.min(150, (state.imgScale || 115) + 5);
+      state.pendingAutoFit = false;
+      saveState(); renderWorksheetPreview();
+    });
+    document.getElementById('btn-img-dec').addEventListener('click', () => {
+      state.imgScale = Math.max(80, (state.imgScale || 115) - 5);
+      state.pendingAutoFit = false;
+      saveState(); renderWorksheetPreview();
+    });
 
     const qList = document.getElementById('question-editor-list');
     qList.addEventListener('click', e => {
