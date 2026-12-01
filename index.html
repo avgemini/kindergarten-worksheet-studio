@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.2</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.3</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
@@ -85,9 +86,11 @@
     }
     .ws-line {
       display: inline-block;
-      border-bottom: 0.9pt solid #000;
+      border-bottom: 1pt solid #000;
       min-width: 24mm;
-      height: 0.95em;
+      height: 1px;
+      vertical-align: -2px;
+      margin: 0 2px;
     }
     .ws-line.short { min-width: 15mm; }
 
@@ -256,7 +259,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.2</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.3</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -630,7 +633,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.2 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.3 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -668,8 +671,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.2.2';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_2';
+  const APP_VERSION = '3.2.3';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_3';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1358,7 +1361,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.2: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.3: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -2299,9 +2302,13 @@
     if (statusEl) statusEl.textContent = `正在生成高解析 A4 PDF（共 ${sheets.length} 頁），請稍候...`;
     showToast(`正在生成 A4 PDF（共 ${sheets.length} 頁）...`);
 
+    // Hidden 0-footprint host at (0,0) so iOS Safari & Chrome render native foreignObject pixels cleanly
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none;z-index:-1;';
     const wrap = document.createElement('div');
-    wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:210mm;background:#fff;z-index:-1;';
-    document.body.appendChild(wrap);
+    wrap.style.cssText = 'width:210mm;height:297mm;background:#fff;';
+    host.appendChild(wrap);
+    document.body.appendChild(host);
 
     try {
       const { jsPDF } = window.jspdf;
@@ -2309,11 +2316,39 @@
       for (let i = 0; i < sheets.length; i++) {
         wrap.innerHTML = '';
         const clone = sheets[i].cloneNode(true);
-        clone.classList.remove('overflowing'); clone.style.boxShadow = 'none'; clone.style.outline = 'none';
+        clone.classList.remove('overflowing');
+        clone.style.boxShadow = 'none';
+        clone.style.outline = 'none';
+        clone.style.margin = '0';
+        clone.style.setProperty('--font-mult', (state.fontScale / 100).toFixed(2));
         wrap.appendChild(clone);
-        const canvas = await window.html2canvas(clone, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+
+        // Wait 1 frame so cloned layout settles
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        let imgData = null;
+        if (window.htmlToImage && typeof window.htmlToImage.toPng === 'function') {
+          try {
+            // Native browser SVG foreignObject capture -> 100% pixel-identical to preview, zero text/line shift!
+            imgData = await window.htmlToImage.toPng(clone, {
+              pixelRatio: 2.5,
+              backgroundColor: '#ffffff',
+              width: clone.offsetWidth,
+              height: clone.offsetHeight,
+              skipFonts: true,
+              cacheBust: false
+            });
+          } catch (e) {
+            imgData = null;
+          }
+        }
+        if (!imgData && typeof window.html2canvas === 'function') {
+          const canvas = await window.html2canvas(clone, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+          imgData = canvas.toDataURL('image/png');
+        }
+        if (!imgData) throw new Error('無法擷取頁面畫面');
         if (i > 0) pdf.addPage();
-        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+        pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
       }
       const suffix = state.appMode === 'exam' ? `測驗卷_${state.examScope === 'full' ? '全量' : '適量'}_共${sheets.length}頁` : `${getActiveUnit().name}_A4工作紙`;
       const fname = `${state.activeSubject}_${suffix}.pdf`;
@@ -2323,7 +2358,7 @@
     } catch (err) {
       if (statusEl) statusEl.textContent = `生成失敗：${err.message}`;
     } finally {
-      document.body.removeChild(wrap);
+      document.body.removeChild(host);
     }
   }
 
