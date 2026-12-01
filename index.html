@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.1</title>
+  <title>幼兒園工作紙製作工坊 | Worksheet Studio v3.2.2</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -43,7 +43,7 @@
       min-height: 297mm;
       background: #ffffff;
       color: #000000;
-      padding: 9.5mm 13mm 9mm 13mm;
+      padding: 7.5mm 12mm 7mm 12mm;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15), 0 1px 4px rgba(15, 23, 42, 0.08);
       position: relative;
       overflow: hidden;
@@ -60,7 +60,7 @@
     /* Authentic 2026-2027 Worksheet Header */
     .ws-top-header {
       text-align: center;
-      margin-bottom: 3mm;
+      margin-bottom: 1.2mm;
       position: relative;
     }
     .ws-top-subtitle {
@@ -79,8 +79,8 @@
       justify-content: space-between;
       align-items: baseline;
       font-size: calc(12.5pt * var(--font-mult));
-      margin-top: 2mm;
-      padding-bottom: 2.5mm;
+      margin-top: 1.2mm;
+      padding-bottom: 1.5mm;
       border-bottom: 1.1pt solid #000;
     }
     .ws-line {
@@ -93,10 +93,11 @@
 
     /* Section Styling */
     .ws-section {
-      margin-bottom: var(--sec-gap, 5.5mm);
+      margin-bottom: var(--sec-gap, 3.2mm);
       break-inside: avoid;
       page-break-inside: avoid;
     }
+    .ws-section:last-child { margin-bottom: 0; }
     .ws-sec-head {
       font-size: calc(15.5pt * var(--font-mult));
       font-weight: 700;
@@ -115,13 +116,13 @@
       border: 0.95pt solid #000;
       vertical-align: middle;
       text-align: center;
-      padding: 2mm;
+      padding: 1.4mm;
     }
 
     /* English 4-line stave inside table */
     .stave-cell {
       padding: 0 !important;
-      height: 22mm;
+      height: 19mm;
       position: relative;
     }
     .stave-lines {
@@ -196,9 +197,9 @@
       mix-blend-mode: multiply;
     }
 
-    .density-compact { --sec-gap: 3.2mm; --item-gap: 1.8mm; }
-    .density-normal { --sec-gap: 4.2mm; --item-gap: 2.2mm; }
-    .density-spacious { --sec-gap: 7.5mm; --item-gap: 3.8mm; }
+    .density-compact { --sec-gap: 2mm; --item-gap: 1.1mm; }
+    .density-normal { --sec-gap: 3.2mm; --item-gap: 1.6mm; }
+    .density-spacious { --sec-gap: 5.5mm; --item-gap: 2.8mm; }
 
     @page { size: A4 portrait; margin: 0; }
     .a4-pages-stack {
@@ -255,7 +256,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">幼兒園工作紙製作工坊</h1>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.1</span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">v3.2.2</span>
         </div>
         <p class="hidden md:block text-[11px] text-slate-500 truncate">2026–2027 原版方格題型 · 117 張原圖＋全字庫 100% 配圖 · 預設兩頁工作紙＋多頁測驗卷</p>
       </div>
@@ -629,7 +630,7 @@
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">版本控制與專案備份</h2>
-          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.1 · 2026–2027 原版題型與高清圖庫</p>
+          <p class="text-xs text-slate-500 mt-0.5">版本 v3.2.2 · 2026–2027 原版題型與高清圖庫</p>
         </div>
         <button data-close-modal="modal-backup" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -667,8 +668,8 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.2.1';
-  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_1';
+  const APP_VERSION = '3.2.2';
+  const STORAGE_KEY = 'kindergarten_worksheet_studio_v3_2_2';
 
   const BUILTIN_K2_TERM1 = {
     id: 'k2-term1',
@@ -1357,7 +1358,7 @@
   }
 
   /* =========================================================================
-     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.1: 適量測驗 & 全量測驗)
+     CUSTOM MULTI-UNIT EXAM GENERATOR (v3.2.2: 適量測驗 & 全量測驗)
      ========================================================================= */
   function mergeUnitsForExam(units) {
     const merged = {
@@ -1802,15 +1803,15 @@
       case 'C1': {
         const items = b.items || [];
         body = `<table class="ws-tbl">
-          <tr>${items.map(it => `<td style="height:29mm;">${renderIcon(it.icon, 90)}</td>`).join('')}</tr>
-          <tr>${items.map(() => `<td style="height:20mm;"></td>`).join('')}</tr>
+          <tr>${items.map(it => `<td style="height:25mm;">${renderIcon(it.icon, 90)}</td>`).join('')}</tr>
+          <tr>${items.map(() => `<td style="height:17mm;"></td>`).join('')}</tr>
         </table>`;
         break;
       }
       case 'C2': {
         const items = b.items || [];
         body = `<div style="display:flex;flex-direction:column;gap:3mm;padding:1mm 2mm;">` +
-          items.map((it, i) => `<div style="display:grid;grid-template-columns:42% 28% 30%;align-items:center;min-height:20mm;">
+          items.map((it, i) => `<div style="display:grid;grid-template-columns:42% 28% 30%;align-items:center;min-height:17mm;">
             <div style="display:flex;align-items:center;justify-content:space-between;font-size:calc(17.5pt * var(--font-mult));padding-right:3mm;">
               <span>${i + 1}. ${escapeHtml(it.text)}</span><span class="dot"></span>
             </div>
@@ -1824,7 +1825,7 @@
       case 'C3': {
         const items = b.items || [];
         body = `<table class="ws-tbl">
-          <tr>${items.map(it => `<td colspan="2" style="height:30mm;">${renderIcon(it.icon, 92)}</td>`).join('')}</tr>
+          <tr>${items.map(it => `<td colspan="2" style="height:23mm;">${renderIcon(it.icon, 92)}</td>`).join('')}</tr>
           <tr>${items.map(it => `<td style="height:15mm;font-size:calc(20pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt1)}</td><td style="height:15mm;font-size:calc(20pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt2)}</td>`).join('')}</tr>
         </table>`;
         break;
@@ -1845,7 +1846,7 @@
           <div style="display:flex;justify-content:space-between;font-size:calc(23pt * var(--font-mult));font-weight:600;margin-bottom:2mm;">
             ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
           </div>
-          <div style="height:22mm;"></div>
+          <div style="height:15mm;"></div>
           <div style="display:flex;justify-content:space-between;font-size:calc(23pt * var(--font-mult));font-weight:600;">
             ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
           </div>
@@ -1884,7 +1885,7 @@
             if (it.kind === 'number') content = `<span style="font-size:calc(52pt * var(--font-mult));font-weight:700;">${escapeHtml(it.value)}</span>`;
             else if (it.kind === 'count') content = `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2mm;">${renderIcon(it.icon, 62).repeat(Math.min(8, Number(it.count) || 5))}</div>`;
             else content = renderIcon(it.value, 100);
-            return `<td colspan="2" style="height:34mm;">${content}</td>`;
+            return `<td colspan="2" style="height:29mm;">${content}</td>`;
           }).join('')}</tr>
           <tr>${items.map(it => `<td style="height:13.5mm;font-size:calc(19pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt1)}</td><td style="height:13.5mm;font-size:calc(19pt * var(--font-mult));font-weight:600;">${escapeHtml(it.opt2)}</td>`).join('')}</tr>
         </table>`;
@@ -1897,7 +1898,7 @@
             const topVisual = it.kind === 'number'
               ? `<div style="font-size:calc(44pt * var(--font-mult));font-weight:700;line-height:1.15;margin-bottom:2mm;">${escapeHtml(it.value)}</div>`
               : `<div style="margin-bottom:2mm;">${renderIcon(it.value, 84)}</div>`;
-            return `<td style="height:32mm;">${topVisual}<div style="font-size:calc(18pt * var(--font-mult));font-weight:600;">${escapeHtml(it.label)}</div></td>`;
+            return `<td style="height:28mm;">${topVisual}<div style="font-size:calc(18pt * var(--font-mult));font-weight:600;">${escapeHtml(it.label)}</div></td>`;
           }).join('')}</tr>
           <tr>${items.map(() => `<td style="height:15mm;"></td>`).join('')}</tr>
         </table>`;
@@ -1920,8 +1921,8 @@
               ? `<div style="display:flex;align-items:center;gap:2.5mm;justify-content:flex-start;padding-left:2mm;">${renderIcon(it.speaker || 'boy_talk', 68)}<span class="ws-bubble">${escapeHtml(it.text)}</span></div>`
               : `<div style="text-align:left;padding-left:3mm;font-size:calc(18.5pt * var(--font-mult));font-weight:600;">${escapeHtml(it.text)}</div>`;
             return `<tr>
-              <td style="width:48%;height:26mm;">${leftHtml}</td>
-              <td style="width:52%;height:26mm;">
+              <td style="width:48%;height:23mm;">${leftHtml}</td>
+              <td style="width:52%;height:23mm;">
                 <div style="display:flex;justify-content:space-around;align-items:center;">${pics.map(p => renderIcon(p, 78)).join('')}</div>
               </td>
             </tr>`;
@@ -1945,7 +1946,7 @@
           <div style="display:flex;justify-content:space-between;font-size:calc(26pt * var(--font-mult));font-weight:600;margin-bottom:2mm;">
             ${top.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span>${escapeHtml(c)}</span><span class="dot"></span></div>`).join('')}
           </div>
-          <div style="height:22mm;"></div>
+          <div style="height:15mm;"></div>
           <div style="display:flex;justify-content:space-between;font-size:calc(26pt * var(--font-mult));font-weight:600;">
             ${bot.map(c => `<div style="display:flex;flex-direction:column;align-items:center;gap:2.5mm;"><span class="dot"></span><span>${escapeHtml(c)}</span></div>`).join('')}
           </div>
@@ -1958,7 +1959,7 @@
         const cNums = String(b.centerNums || '11, 12, 15, 16').split(',').map(s => s.trim()).filter(Boolean);
         const renderGridBox = (obj) => {
           const cnt = Math.min(20, Math.max(1, Number(obj?.count) || 10));
-          return `<div style="border:0.95pt solid #000;padding:2mm;width:100%;height:33mm;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.2mm;">${renderIcon(obj?.icon || 'cupcake', 28).repeat(cnt)}</div>`;
+          return `<div style="border:0.95pt solid #000;padding:2mm;width:100%;height:29mm;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.2mm;">${renderIcon(obj?.icon || 'cupcake', 28).repeat(cnt)}</div>`;
         };
         body = `<div style="display:grid;grid-template-columns:32% 36% 32%;align-items:center;">
           <div style="display:flex;flex-direction:column;">
@@ -2054,7 +2055,7 @@
       case 'M7': {
         const items = b.items || [];
         body = `<table class="ws-tbl"><tr>` +
-          items.map(it => `<td style="position:relative;height:33mm;padding-bottom:6mm;">
+          items.map(it => `<td style="position:relative;height:29mm;padding-bottom:6mm;">
             ${renderIcon(it.icon, 90)}
             <span class="corner-box"></span>
           </td>`).join('') + `</tr></table>`;
@@ -2094,7 +2095,7 @@
       case 'M10': {
         const items = b.items || [];
         body = `<table class="ws-tbl">
-          <tr>${items.map(it => `<td colspan="3" style="height:40mm;padding:2mm;">
+          <tr>${items.map(it => `<td colspan="3" style="height:34mm;padding:2mm;">
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2mm;">${renderIcon(it.icon, 33).repeat(Math.min(20, Number(it.count) || 14))}</div>
           </td>`).join('')}</tr>
           <tr>${items.map(it => {
@@ -2114,7 +2115,7 @@
       case 'M12': {
         const items = b.items || [];
         body = `<table class="ws-tbl">
-          <tr>${items.map(it => `<td style="height:31mm;">${renderIcon(it.icon, 90)}</td>`).join('')}</tr>
+          <tr>${items.map(it => `<td style="height:27mm;">${renderIcon(it.icon, 90)}</td>`).join('')}</tr>
           <tr>${items.map(() => `<td style="height:13mm;"></td>`).join('')}</tr>
         </table>`;
         break;
@@ -2162,7 +2163,7 @@
         </div>`;
       }
 
-      inner += `<div style="margin-top:3mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;">`;
+      inner += `<div style="margin-top:2mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:var(--sec-gap);">`;
       if (pageBlocks.length === 0) {
         inner += `<div style="margin-top:40mm;text-align:center;color:#888;font-size:calc(13pt * var(--font-mult));">尚無題目，請點擊左側按鈕生成或新增題目。</div>`;
       } else {
@@ -2170,9 +2171,7 @@
       }
       inner += `</div>`;
 
-      if (isLast) {
-        inner += `<div class="ws-footer-end">${isEn ? '~The End~' : '~完~'}</div>`;
-      }
+
 
       const s = state.contentScale / 100;
       return `<div class="a4-sheet density-${state.density}${isEn ? ' en-font' : ''}">
