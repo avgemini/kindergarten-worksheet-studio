@@ -1,7 +1,0 @@
-version: 1
-project: "kindergarten-worksheet-studio"
-worktree:
-  sharedDirectories:
-    - node_modules
-    - .cache
-  namingPattern: "hq-{role}/{ticket_id}"
